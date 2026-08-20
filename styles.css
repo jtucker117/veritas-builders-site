@@ -1351,7 +1351,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
   white-space: nowrap;
 }
 [data-brand="builders"] .nav-links a:hover { color: var(--ink); }
-[data-brand="builders"] .nav-links a.is-active { color: var(--white); }
+/* White label follows the PILL (.is-lit), not the scrolled-to section
+   (.is-active). Tying it to .is-active meant hovering another link slid the
+   pill away and left the active label white on white paper — invisible. */
+[data-brand="builders"] .nav-links a.is-lit { color: var(--white); }
 
 /* The pill itself — one absolutely-positioned element that JS slides
    behind whichever link is active/hovered. */
@@ -1926,7 +1929,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
   height: 1px;
   background: rgba(21, 24, 29, 0.18);
 }
-.cutout-rule.is-accent { background: var(--accent); height: 2px; }
 
 /* The masked silhouette paints OVER the layer above. */
 .cutout-band .fig { position: relative; z-index: 1; }
