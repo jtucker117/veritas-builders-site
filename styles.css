@@ -2325,11 +2325,38 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
   .nav-pill { display: none; }
   [data-brand="builders"] .nav-cta { display: none; }
 
-  .hero-plate { grid-template-columns: 1fr; min-height: 0; }
+  /* The desktop rule sets an explicit `height`, which the single-column
+     stack then overflowed — the photo and the accent block both fought it.
+     Let the stack size itself. */
+  .hero-plate { grid-template-columns: 1fr; height: auto; min-height: 0; }
   .hero-plate-photo { aspect-ratio: 16 / 10; }
-  .hero-plate-accent { min-height: 120px; clip-path: none; }
+  /* Collapse the accent block to a caption strip. Stacked under the photo
+     it was rendering ~230px tall with nothing in it but two mono labels. */
+  .hero-plate-accent {
+    min-height: 0;
+    clip-path: none;
+    display: flex;
+    align-items: center;
+  }
+  .hero-plate-stamp {
+    position: static;
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.85rem var(--space-6);
+  }
+  /* The oversized sheet number needs a tall block to sit in; there isn't
+     one any more, and it only ever read as decoration. */
+  .hero-plate-index { display: none; }
   .hero-statement { grid-template-columns: 1fr; }
-  .hero-statement-main { padding: var(--space-8) 0; }
+  .hero-statement-main {
+    padding: var(--space-8) 0 var(--space-6);
+    /* space-between was stretching the headline, lead and buttons apart
+       across the full column height, leaving big dead gaps. */
+    justify-content: flex-start;
+    gap: var(--space-6);
+  }
+  .hero-slab .hero-actions { margin-top: var(--space-2); }
   .hero-statement-aside { clip-path: none; }
   .hero-foot { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
 
@@ -2343,5 +2370,6 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
 
 @media (max-width: 520px) {
   .stat-tiles { grid-template-columns: 1fr; }
-  .hero-plate-stamp { position: static; justify-content: space-between; padding: var(--space-3) var(--space-4); }
+  /* .hero-plate-stamp is fully handled by the 860px block above; the
+     duplicate that used to live here only re-broke its padding. */
 }
