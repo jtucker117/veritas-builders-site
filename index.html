@@ -29,6 +29,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
   <!-- Favicons -->
   <link rel="icon" href="favicon.ico" sizes="any" />
@@ -49,7 +50,7 @@
     "@type": "GeneralContractor",
     "@id": "https://www.veritasbuilderstx.com#business",
     "name": "Veritas Builders",
-    "image": "https://www.veritasbuilderstx.com/images/veritas-builders-logo.png",
+    "image": "https://www.veritasbuilderstx.com/images/veritas-builders-logo-black.png",
     "url": "https://www.veritasbuilderstx.com/",
     "telephone": "",
     "email": "info@veritasgrouptx.com",
@@ -149,22 +150,29 @@
 </head>
 <body>
 
-  <!-- ================= HEADER / NAV ================= -->
+  <!-- ================= HEADER / NAV =================
+       Logo left, pill-rail nav centre, cut-corner CONTACT button right.
+       The sliding pill behind the nav links is injected by motion.js.
+  ============================================================ -->
   <header class="site-header" id="header">
     <div class="container nav">
       <a href="/" class="logo" aria-label="Veritas Builders home">
-        <img src="images/veritas-builders-logo.png" alt="Veritas Builders" style="height:42px;width:auto" />
+        <img src="images/veritas-builders-logo-black.png" alt="Veritas Builders" style="height:44px;width:auto" />
       </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <nav class="nav-links" id="navLinks" aria-label="Primary" data-pill>
         <a href="/services">Services</a>
-        <a href="#work">Our Work</a>
-        <a href="#process">Process</a>
-        <a href="#why">Why Us</a>
+        <a href="/#work">Work</a>
+        <a href="/#process">Process</a>
+        <a href="/#why">Why Us</a>
         <a href="/blog/">Blog</a>
-        <a href="#contact">Contact</a>
-        <a href="https://veritasgrouptx.com/" class="back-link">← Veritas Ventures</a>
+        <a href="https://veritasgrouptx.com/" class="back-link">Ventures</a>
       </nav>
+
+      <a href="/#contact" class="nav-cta" data-magnetic>
+        Contact
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
 
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
@@ -174,72 +182,165 @@
 
   <main>
 
-    <!-- ================= HERO ================= -->
-    <section class="hero">
-      <!-- Animated architectural blueprint background (canvas). Draws a floor
-           plan, elevation, and title block that gently draft in/out. -->
-      <div class="veritas-bp" data-line-color="#dfe9f5" data-accent-color="#5f95cf" data-intensity="0.8">
-        <canvas></canvas>
-      </div>
-      <div class="container hero-inner hero-split">
-        <div class="hero-logo-col">
-          <img class="hero-logo" src="images/veritas-builders-logo.png" alt="Veritas Builders" />
+    <!-- ================= HERO SLAB =================
+         Two interlocking rows:
+         row 1 = wide photo plate + blue block with the stepped notch
+         row 2 = headline on paper + supporting copy inside a blue panel
+         The photo drifts against the cursor (see motion.js).
+    ============================================================ -->
+    <section class="hero hero-slab">
+      <div class="hero-shell">
+
+        <div class="hero-plate">
+          <div class="hero-plate-photo" data-parallax>
+            <img src="images/projects/tilt-wall-panel-hero.jpg"
+                 alt="Concrete tilt-wall panel suspended from a crane against a bright sky on a commercial construction site"
+                 fetchpriority="high" />
+          </div>
+          <div class="hero-plate-accent">
+            <div class="hero-plate-stamp">
+              <span>Magnolia, TX</span>
+              <span>Est. 2025</span>
+            </div>
+            <span class="hero-plate-index" aria-hidden="true">01</span>
+          </div>
         </div>
-        <div class="hero-text-col">
-          <span class="eyebrow">A Veritas Company</span>
-          <h1>Built on <span class="accent">Truth.</span><br />Driven by <span class="accent">Quality.</span></h1>
-          <p class="hero-lead">
-            Veritas Builders delivers commercial and residential construction across Texas —
-            honest estimates, skilled crews, and work we're proud to put our name on.
-          </p>
-          <div class="hero-actions">
-            <a href="#contact" class="btn btn-primary">Request a Quote</a>
-            <a href="/services" class="btn btn-ghost">View Services</a>
+
+        <div class="hero-statement">
+          <div class="hero-statement-main">
+            <h1>Built on <span class="accent">Truth.</span><br />Driven by <span class="accent">Quality.</span></h1>
+            <div class="hero-foot">
+              <p>
+                From commercial developments to large-scale site work, Veritas Builders brings
+                expertise, accountability, and execution to every project.
+              </p>
+              <span class="meta">Vol. 01-A</span>
+            </div>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary" data-magnetic>Request a Quote</a>
+              <a href="/services" class="btn btn-ghost" data-magnetic>View Services</a>
+            </div>
           </div>
 
-          <div class="tagline-strip">
-            <span>Commercial</span> <span class="accent">·</span>
-            <span>Residential</span> <span class="accent">·</span>
-            <span>Renovation</span> <span class="accent">·</span>
-            <span>Project Management</span>
+          <aside class="hero-statement-aside">
+            <p>
+              Every project runs on one operating system — shared schedules, shared
+              accountability, shared standards — so commercial, residential, and civil
+              work all ship at the same level of precision.
+            </p>
+            <span class="meta">01-A</span>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= STATS + POSITIONING ================= -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="stat-band reveal">
+          <div class="stat-tiles">
+            <div class="stat-tile">
+              <span class="num" data-count-to="15" data-count-suffix="+">0</span>
+              <span class="lbl">Years combined experience</span>
+            </div>
+            <div class="stat-tile">
+              <span class="num" data-count-to="100" data-count-suffix="%">0</span>
+              <span class="lbl">Line-item estimates</span>
+            </div>
+            <div class="stat-tile">
+              <span class="num" data-count-to="9" data-count-suffix="">0</span>
+              <span class="lbl">Service scopes delivered</span>
+            </div>
+            <div class="stat-tile">
+              <span class="num" data-count-to="24" data-count-suffix="hr">0</span>
+              <span class="lbl">Typical quote turnaround</span>
+            </div>
+          </div>
+
+          <div class="stat-copy">
+            <h2>Construction expertise backed by experience.</h2>
+            <p>
+              Veritas Builders partners with homeowners, developers, and businesses across
+              Greater Houston and Montgomery County to deliver projects that meet the highest
+              standards of quality, safety, and performance — with an estimate you can actually
+              read line by line.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ================= SERVICES ================= -->
-    <section class="section" id="services">
+    <!-- ================= SERVICE MATRIX ================= -->
+    <section class="section ruled" id="services">
       <div class="container">
-        <span class="eyebrow">What We Do</span>
-        <h2 class="section-title">Construction services, end to end.</h2>
-        <p class="section-lead">From the first estimate to the final walkthrough, we manage the whole build.</p>
+        <div class="matrix-layout">
 
-        <div class="cards">
-          <article class="card">
-            <span class="card-tag">01</span>
-            <h3>Commercial Construction</h3>
-            <p>Ground-up commercial builds, tenant improvements, and build-outs delivered on schedule and on budget.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">02</span>
-            <h3>Residential Construction</h3>
-            <p>Custom homes, additions, and remodels built with craftsmanship and clear communication throughout.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">03</span>
-            <h3>Renovation &amp; Remodel</h3>
-            <p>Modernize, expand, or restore — we bring existing spaces back to life with quality finishes.</p>
-          </article>
-          <article class="card">
-            <span class="card-tag">04</span>
-            <h3>Project Management</h3>
-            <p>Detailed estimating, scheduling, and on-site coordination so your project runs smoothly start to finish.</p>
-          </article>
+          <div class="reveal">
+            <span class="eyebrow">What We Do</span>
+            <h2 class="section-title">Construction services, end to end.</h2>
+            <p class="section-lead">
+              End-to-end construction solutions, from groundbreaking to long-term support.
+              One team, one standard, one point of accountability.
+            </p>
+          </div>
+
+          <div class="matrix reveal-group reveal">
+            <article class="matrix-cell is-featured" style="--i:0">
+              <div class="matrix-figure">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <circle cx="35" cy="35" r="18" /><circle cx="65" cy="35" r="18" />
+                  <circle cx="35" cy="65" r="18" /><circle cx="65" cy="65" r="18" />
+                </svg>
+              </div>
+              <h3>Commercial Construction</h3>
+              <p class="matrix-caption">Office buildings, mixed-use developments, retail spaces, and corporate build-outs.</p>
+            </article>
+
+            <article class="matrix-cell" style="--i:1">
+              <div class="matrix-figure">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <rect x="18" y="18" width="64" height="64" />
+                  <rect x="34" y="34" width="32" height="32" />
+                  <path d="M18 40h-10M18 60h-10M92 40h-10M92 60h-10" />
+                </svg>
+              </div>
+              <h3>Residential Construction</h3>
+              <p class="matrix-caption">Custom homes, additions, kitchen and bath remodels, and whole-home renovation.</p>
+            </article>
+
+            <article class="matrix-cell" style="--i:2">
+              <div class="matrix-figure">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M14 82h72" />
+                  <rect x="22" y="52" width="14" height="30" />
+                  <rect x="43" y="34" width="14" height="48" />
+                  <rect x="64" y="44" width="14" height="38" />
+                </svg>
+              </div>
+              <h3>Site Work &amp; Civil</h3>
+              <p class="matrix-caption">Land clearing, grading, drainage, underground utilities, and pad-site preparation.</p>
+            </article>
+
+            <article class="matrix-cell" style="--i:3">
+              <div class="matrix-figure">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M50 16v68M16 50h68" />
+                  <circle cx="50" cy="50" r="22" />
+                  <circle cx="50" cy="50" r="3" />
+                  <circle cx="28" cy="28" r="3" /><circle cx="72" cy="72" r="3" />
+                </svg>
+              </div>
+              <h3>Project Management</h3>
+              <p class="matrix-caption">Estimating, scheduling, budgeting, permitting, and on-site delivery oversight.</p>
+            </article>
+          </div>
+
         </div>
 
         <!-- Popular service deep-links — internal links power on-page SEO and
-             give visitors a clear next step on the project they actually came for. -->
-        <div style="margin-top: var(--space-12)">
+             give visitors a clear next step on the project they came for. -->
+        <div style="margin-top: var(--space-16)">
           <p class="section-lead" style="margin-bottom: var(--space-6)">Popular project types — see what's included and how we work:</p>
           <div class="cards">
             <article class="card">
@@ -269,9 +370,7 @@
           </div>
         </div>
 
-        <!-- Commercial / civil deep-links. Same internal-link SEO pattern as
-             the residential cards above, separated visually with its own
-             lead-in so commercial visitors land on the right scope. -->
+        <!-- Commercial / civil deep-links. Same internal-link SEO pattern. -->
         <div style="margin-top: var(--space-12)">
           <p class="section-lead" style="margin-bottom: var(--space-6)">Commercial &amp; civil site work &mdash; the heavy scopes:</p>
           <div class="cards">
@@ -304,98 +403,112 @@
       </div>
     </section>
 
-    <!-- ================= RECENT PROJECTS =================
-         How to add a project photo:
-         1. Save the photo as JPG/WebP, ~1600x1200, under 500KB.
-         2. Drop it into /images/projects/ (e.g. images/projects/kitchen-magnolia-01.jpg).
-         3. Copy one of the <article class="project"> blocks below.
-         4. Update the src, alt, tag, h4, and description.
-         5. Delete the .placeholder block when you have a real photo.
-    ============================================================ -->
-    <section class="section" id="work">
+    <!-- ================= PRINCIPLES (process + why us) ================= -->
+    <section class="section" id="process">
       <div class="container">
-        <span class="eyebrow">What We Build</span>
-        <h2 class="section-title">The scopes we&rsquo;re built to deliver.</h2>
-        <p class="section-lead">Veritas Builders is a new general contractor based in Magnolia, TX. The looks below are examples of the kitchen, bathroom, and home-addition scopes our crews are set up to deliver across Greater Houston, Montgomery County, Conroe, and The Woodlands &mdash; your project will be photographed and added here when complete.</p>
+        <div class="principles reveal">
 
-        <div class="project-gallery">
+          <div>
+            <span class="eyebrow">How We Work</span>
+            <h2>Every project guided by proven principles.</h2>
+          </div>
 
-          <!-- EXAMPLE — copy this block when adding a real project. -->
-          <!--
-          <article class="project">
-            <img class="project-photo" src="images/projects/kitchen-magnolia-01.jpg" alt="Open-concept kitchen remodel in Magnolia, TX" loading="lazy" />
-            <div class="project-meta">
-              <span class="project-tag">Kitchen Remodel</span>
-              <h4>Open Layout, Magnolia</h4>
-              <p>Demoed a load-bearing wall, custom cabinets, quartz tops, and herringbone backsplash.</p>
+          <div>
+            <div class="principle-lead">
+              <div>
+                <h4>Safety First</h4>
+                <p>Unwavering commitment to workplace safety and regulatory compliance on every site, every day.</p>
+              </div>
+              <img src="images/projects/civil-utilities-sanitary-sewer-trench.jpg"
+                   alt="Veritas Builders crew working a sanitary sewer trench on a Texas commercial site" loading="lazy" />
             </div>
-          </article>
-          -->
 
-          <article class="project">
-            <img class="project-photo"
-                 src="images/projects/houston-kitchen-remodel-cost-2026.jpg"
-                 alt="Luxury kitchen with white shaker cabinets, marble waterfall island, gold pendant lighting, and herringbone backsplash &mdash; example of a kitchen-remodel scope in Greater Houston"
-                 loading="lazy" />
-            <div class="project-meta">
-              <span class="project-tag">Kitchen Remodel</span>
-              <h4>Marble Island &amp; White Shaker</h4>
-              <p>Example scope: waterfall marble counters, custom white shaker cabinets, gas range, and herringbone backsplash.</p>
-            </div>
-          </article>
-          <article class="project">
-            <img class="project-photo"
-                 src="images/projects/houston-bathroom-remodel-cost-2026.jpg"
-                 alt="Master bathroom remodel with walk-in shower, freestanding tub, double vanity, and marble-look tile &mdash; example of a master bath scope in Greater Houston"
-                 loading="lazy" />
-            <div class="project-meta">
-              <span class="project-tag">Bathroom Remodel</span>
-              <h4>Master Bath, Frameless Walk-in</h4>
-              <p>Example scope: frameless walk-in shower, soaking tub, double quartz vanity, and warm marble-look tile.</p>
-            </div>
-          </article>
-          <article class="project">
-            <img class="project-photo"
-                 src="images/projects/houston-home-addition-cost-2026.jpg"
-                 alt="Open-concept home addition with vaulted ceiling, exposed beams, sliding glass doors, and integrated kitchen-living space &mdash; example of a home-addition scope in Greater Houston"
-                 loading="lazy" />
-            <div class="project-meta">
-              <span class="project-tag">Home Addition</span>
-              <h4>Open-Concept Great Room</h4>
-              <p>Example scope: vaulted ceiling with exposed beams, full sliding glass doors, hardwood floors, and integrated kitchen-living space.</p>
-            </div>
-          </article>
+            <details class="principle-row">
+              <summary>Consult &amp; Estimate</summary>
+              <p>We listen, scope the work, and deliver a transparent, line-item estimate — so you can see exactly what you're paying for before anything starts.</p>
+            </details>
+            <details class="principle-row">
+              <summary>Plan &amp; Schedule</summary>
+              <p>Permits, materials, and crews coordinated into a realistic timeline. We'd rather give you an honest date than an optimistic one.</p>
+            </details>
+            <details class="principle-row">
+              <summary>Quality Execution</summary>
+              <p>Skilled crews execute with quality control at every milestone. Change orders are documented in writing, with price and schedule impact, before any extra work begins.</p>
+            </details>
+            <details class="principle-row">
+              <summary>Walkthrough &amp; Handover</summary>
+              <p>We finish punch-list items and hand over work we stand behind — then stay reachable long after the final invoice.</p>
+            </details>
+          </div>
 
         </div>
       </div>
     </section>
 
-    <!-- ================= PROCESS ================= -->
-    <section class="section values" id="process">
+    <!-- ================= SHOWCASE RAIL ================= -->
+    <section class="section ruled" id="work">
       <div class="container">
-        <span class="eyebrow">How We Work</span>
-        <h2 class="section-title" style="margin-bottom:var(--space-10)">A clear path from idea to handover.</h2>
-        <div class="values-grid">
-          <div class="value reveal">
-            <div class="v-icon">1</div>
-            <h4>Consult &amp; Estimate</h4>
-            <p>We listen, scope the work, and deliver a transparent, line-item estimate.</p>
+        <div class="showcase-head reveal">
+          <div>
+            <span class="eyebrow">What We Build</span>
+            <h2>Projects built to perform for decades.</h2>
           </div>
-          <div class="value reveal">
-            <div class="v-icon">2</div>
-            <h4>Plan &amp; Schedule</h4>
-            <p>Permits, materials, and crews coordinated into a realistic timeline.</p>
-          </div>
-          <div class="value reveal">
-            <div class="v-icon">3</div>
-            <h4>Build</h4>
-            <p>Skilled crews execute with quality control at every milestone.</p>
-          </div>
-          <div class="value reveal">
-            <div class="v-icon">4</div>
-            <h4>Walkthrough &amp; Handover</h4>
-            <p>We finish punch-list items and hand over work we stand behind.</p>
-          </div>
+          <a href="/services" class="btn btn-primary" data-magnetic>All Services</a>
+        </div>
+
+        <p class="section-lead" style="margin-bottom: var(--space-8)">
+          Veritas Builders is a new general contractor based in Magnolia, TX. The scopes below are
+          examples of the work our crews are set up to deliver across Greater Houston, Montgomery
+          County, Conroe, and The Woodlands &mdash; your project will be photographed and added here
+          when complete.
+        </p>
+
+        <div class="rail" id="workRail">
+          <article class="rail-item">
+            <span class="rail-tag">Residential</span>
+            <img src="images/projects/houston-kitchen-remodel-cost-2026.jpg"
+                 alt="Luxury kitchen with white shaker cabinets, marble waterfall island, and herringbone backsplash — example of a kitchen-remodel scope in Greater Houston" loading="lazy" />
+            <div class="rail-foot"><span>Kitchen Remodel</span><span class="plus">+</span></div>
+          </article>
+          <article class="rail-item">
+            <span class="rail-tag">Residential</span>
+            <img src="images/projects/houston-bathroom-remodel-cost-2026.jpg"
+                 alt="Master bathroom remodel with frameless walk-in shower, freestanding tub, and double vanity — example of a master bath scope in Greater Houston" loading="lazy" />
+            <div class="rail-foot"><span>Master Bath</span><span class="plus">+</span></div>
+          </article>
+          <article class="rail-item">
+            <span class="rail-tag">Residential</span>
+            <img src="images/projects/houston-home-addition-cost-2026.jpg"
+                 alt="Open-concept home addition with vaulted ceiling, exposed beams, and sliding glass doors — example of a home-addition scope in Greater Houston" loading="lazy" />
+            <div class="rail-foot"><span>Home Addition</span><span class="plus">+</span></div>
+          </article>
+          <article class="rail-item">
+            <span class="rail-tag">Commercial</span>
+            <img src="images/projects/commercial-site-development-paving.jpg"
+                 alt="Commercial site development paving work on a Texas pad site" loading="lazy" />
+            <div class="rail-foot"><span>Site Development</span><span class="plus">+</span></div>
+          </article>
+          <article class="rail-item">
+            <span class="rail-tag">Civil</span>
+            <img src="images/projects/civil-utilities-waterline-fire-hydrant.jpg"
+                 alt="Waterline and fire hydrant installation on a commercial civil utilities scope in Texas" loading="lazy" />
+            <div class="rail-foot"><span>Civil &amp; Utilities</span><span class="plus">+</span></div>
+          </article>
+          <article class="rail-item">
+            <span class="rail-tag">Civil</span>
+            <img src="images/projects/civil-utilities-storm-drain-inlet.jpg"
+                 alt="Storm drain inlet installation on a Texas commercial site" loading="lazy" />
+            <div class="rail-foot"><span>Storm Drainage</span><span class="plus">+</span></div>
+          </article>
+        </div>
+
+        <div class="rail-nav">
+          <button type="button" data-rail-prev="workRail" aria-label="Previous projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" data-rail-next="workRail" aria-label="Next projects">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -429,7 +542,7 @@
       <div class="container">
         <span class="eyebrow">Where We Build</span>
         <h2 class="section-title">Serving the Texas Triangle — and beyond.</h2>
-        <p class="section-lead" style="margin-bottom:var(--space-10)">
+        <p class="section-lead" style="margin-bottom: var(--space-10)">
           Based in Magnolia, Veritas Builders works across Greater Houston, Montgomery County,
           and out to the Dallas and Austin metros — and we&rsquo;ll travel for the right project.
         </p>
@@ -449,22 +562,59 @@
       </div>
     </section>
 
-    <!-- ================= CONTACT / CTA ================= -->
-    <section class="section cta" id="contact">
+    <!-- ================= CUTOUT BAND =================
+         Die-cut excavator silhouette on paper. The PNG is used as a CSS
+         mask over a solid fill (see .cutout-band in styles.css), so the
+         shape is painted in the same navy as the dark band directly
+         below and the two read as one continuous mass.
+    ============================================================ -->
+    <div class="cutout-band" aria-hidden="true">
+      <div class="cutout-behind">
+        <i class="cutout-rule" style="--y:34%"></i>
+        <span class="cutout-word">Groundbreaking</span>
+        <i class="cutout-rule is-accent" style="--y:72%"></i>
+      </div>
+      <div class="fig"></div>
+    </div>
+
+    <!-- ================= DARK BAND ================= -->
+    <section class="section band-dark ruled">
+      <div class="band-photo" aria-hidden="true">
+        <img src="images/projects/commercial-site-development-process-overview.jpg" alt="" loading="lazy" />
+      </div>
       <div class="container">
-        <div class="cta-box reveal">
-          <span class="eyebrow" style="justify-content:center">Start Your Project</span>
-          <h2>Ready for a straight answer on your build?</h2>
-          <p>Tell us about your project and we'll get you a clear, honest estimate.</p>
-          <div class="cta-actions">
-            <a href="mailto:info@veritasgrouptx.com" class="btn btn-primary">Request a Quote</a>
-            <a href="https://veritasgrouptx.com/" class="btn btn-ghost btn-ventures">← Back to Veritas Ventures</a>
-          </div>
-          <div class="contact-meta">
-            <span>📍 Texas, USA</span>
-            <a href="mailto:info@veritasgrouptx.com">info@veritasgrouptx.com</a>
-          </div>
+        <p class="band-note" style="margin-bottom: var(--space-8)">
+          Partner with a team committed to delivering quality, safety, and long-term value —
+          from groundbreaking to completion.
+        </p>
+        <h2>Build with a team that documents everything.</h2>
+        <div style="margin-top: var(--space-8)">
+          <a href="#contact" class="btn btn-primary" data-magnetic>Request a Consultation</a>
         </div>
+      </div>
+    </section>
+
+    <!-- ================= CLOSING BLOCK / CONTACT ================= -->
+    <section id="contact">
+      <div class="close-block">
+        <div class="close-block-copy">
+          <div>
+            <span class="eyebrow" style="color:var(--white); opacity:.8">Start Your Project</span>
+            <h2>Building stronger foundations for Texas homes, businesses, and future growth.</h2>
+          </div>
+          <a href="mailto:info@veritasgrouptx.com" class="btn-on-accent" data-magnetic>
+            Get In Touch
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <nav class="close-index" aria-label="Site index">
+          <a href="/services">Services</a>
+          <a href="#work">Projects</a>
+          <a href="#process">Process</a>
+          <a href="#why">Why Us</a>
+          <a href="/blog/">Blog</a>
+          <a href="mailto:info@veritasgrouptx.com">Contact</a>
+        </nav>
       </div>
     </section>
 
@@ -474,9 +624,9 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <a href="/" class="logo" aria-label="Veritas Builders home">
-        <img src="images/veritas-builders-logo.png" alt="Veritas Builders" style="height:34px;width:auto" />
+        <img src="images/veritas-builders-logo-black.png" alt="Veritas Builders" style="height:36px;width:auto" />
       </a>
-            <nav class="footer-links" aria-label="Footer">
+      <nav class="footer-links" aria-label="Footer">
         <a href="/services">Services</a>
         <a href="/#process">Process</a>
         <a href="/#why">Why Us</a>
@@ -517,8 +667,8 @@
     <p class="chat-disclaimer">AI assistant · may make mistakes · we&rsquo;ll follow up personally</p>
   </div>
 
-  <script src="blueprint-bg.js"></script>
   <script src="main.js"></script>
+  <script src="motion.js"></script>
   <script src="map.js"></script>
   <script src="chat.js"></script>
 </body>

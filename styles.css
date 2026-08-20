@@ -31,8 +31,18 @@
   --vpm-accent:       #10B981;  /* Emerald Green — Property Management */
   --vc-accent:        #8B5CF6;  /* Purple — Community / Nonprofit */
 
-  /* Shared neutrals */
+  /* Shared neutrals.
+     NOTE (2026 redesign): the Builders site is now a LIGHT "paper + concrete"
+     theme. --white stays literally white (it's used as the foreground on
+     accent-filled blocks, e.g. .btn-primary). The page foreground is --ink.
+     Ventures stays dark, so these are overridden per-brand below. */
   --white:            #FFFFFF;
+  --ink:              #FFFFFF;  /* primary foreground; light themes override to near-black */
+  --ink-black:        #15181D;  /* near-black used by the light Builders theme */
+  --graphite:         #23272E;  /* neutral dark grey — pairs under the accent
+                                   block so two stacked panels stay distinct */
+  --paper:            #F2F1ED;  /* off-white page background */
+  --concrete:         #D8D7D2;  /* mid grey — photo mattes, filled panels */
   --text-soft:        rgba(255, 255, 255, 0.72);
   --text-faint:       rgba(255, 255, 255, 0.50);
   --border-soft:      rgba(255, 255, 255, 0.10);
@@ -56,6 +66,13 @@
   --font-ventures: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --font-builders: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
   --font:          var(--font-ventures);
+
+  /* Display + micro-label faces (2026 redesign).
+     --font-display is the squared-off face used for every headline;
+     --font-mono is the technical face used for eyebrows, tags, stat labels,
+     and drawing-sheet metadata. Loaded in each page's <head>. */
+  --font-display:  'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:     'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* -----------------------------------------------------------
      4) TYPE SCALE (fluid — scales with screen size)
@@ -82,19 +99,59 @@
   --space-20: 5rem;
   --space-24: 6rem;
 
-  --radius:    14px;
-  --radius-sm: 8px;
+  --radius:      14px;
+  --radius-sm:   8px;
+  /* Pill/circle radius. Referenced by .badge-soon, .area-list li and
+     .chat-launcher but never defined — so every one of those
+     border-radius declarations was invalid and silently fell back to a
+     square corner. The light Builders theme re-points it to 0 below,
+     deliberately; here it holds the original intent. */
+  --radius-full: 999px;
   --content:   1180px;
   --ease:      cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* When a page is the Builders page, swap the active theme tokens. */
+/* When a page is the Builders page, swap the active theme tokens.
+   2026 redesign: Builders is a LIGHT theme — off-white paper, concrete grey
+   panels, near-black ink, electric blue accent. Every foreground token is
+   re-pointed here, which is what flips all 23 pages at once. */
 [data-brand="builders"] {
   --accent:       var(--vb-accent);
   --accent-hover: var(--vb-accent-hover);
-  --bg:           var(--vb-navy);
-  --panel:        var(--vb-slate);
+  --bg:           var(--paper);
+  --panel:        #FFFFFF;
   --font:         var(--font-builders);
+  --ink:          var(--ink-black);
+
+  --text-soft:    rgba(21, 24, 29, 0.70);
+  --text-faint:   rgba(21, 24, 29, 0.52);
+  --border-soft:  rgba(21, 24, 29, 0.14);
+  --border-mid:   rgba(21, 24, 29, 0.28);
+
+  /* Square by default — the chamfer is applied per-component via clip-path.
+     --radius-full goes square too: pills would fight the hard-edged
+     language. The chat launcher gets the signature cut corner instead,
+     so it reads as designed rather than as an unstyled box. */
+  --radius:      0px;
+  --radius-sm:   0px;
+  --radius-full: 0px;
+  --chamfer:   26px;   /* cut-corner size on notched panels */
+  --content:   1280px;
+}
+
+/* Dark bands inside the light Builders page (hero underline, CTA, footer).
+   Re-points the same tokens so any existing component dropped inside a
+   .band-dark renders correctly without bespoke rules. */
+[data-brand="builders"] .band-dark {
+  --bg:          var(--vb-navy);
+  --panel:       var(--vb-slate);
+  --ink:         #FFFFFF;
+  --text-soft:   rgba(255, 255, 255, 0.72);
+  --text-faint:  rgba(255, 255, 255, 0.50);
+  --border-soft: rgba(255, 255, 255, 0.12);
+  --border-mid:  rgba(255, 255, 255, 0.24);
+  background: var(--vb-navy);
+  color: #FFFFFF;
 }
 
 /* ============================================================
@@ -115,7 +172,7 @@ body {
   font-family: var(--font);
   font-size: var(--text-base);
   line-height: 1.65;
-  color: var(--white);
+  color: var(--ink);
   background: var(--bg);
   overflow-x: hidden;
 }
@@ -1170,4 +1227,1121 @@ html.js .reveal.in { opacity: 1; transform: none; }
     border: 1px solid var(--border-mid);
     border-radius: var(--radius-sm);
   }
+}
+
+/* ============================================================
+   ============================================================
+   2026 REDESIGN LAYER — "DRAWING SHEET" BRUTALIST
+   ============================================================
+   Everything below is the light concrete/paper redesign. It is a
+   separate, clearly-fenced block so it can be reverted wholesale
+   (see styles.css.bak) without unpicking the original rules.
+
+   The look: an architectural drawing sheet. Off-white paper, hairline
+   rules on a strict grid, squared-off type, and solid blocks of
+   electric blue with one corner cut off (the "chamfer").
+
+   Everything is scoped to [data-brand="builders"] so the Ventures
+   tokens at the top of this file are untouched.
+   ============================================================ */
+
+/* ---------- Chamfer utilities -------------------------------
+   One corner sliced off at 45°, the signature shape of the design.
+   Use --c on the element to override the cut size locally. */
+.cut-tr { clip-path: polygon(0 0, calc(100% - var(--c, var(--chamfer))) 0, 100% var(--c, var(--chamfer)), 100% 100%, 0 100%); }
+.cut-br { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c, var(--chamfer))), calc(100% - var(--c, var(--chamfer))) 100%, 0 100%); }
+.cut-bl { clip-path: polygon(0 0, 100% 0, 100% 100%, var(--c, var(--chamfer)) 100%, 0 calc(100% - var(--c, var(--chamfer)))); }
+.cut-tl { clip-path: polygon(var(--c, var(--chamfer)) 0, 100% 0, 100% 100%, 0 100%, 0 var(--c, var(--chamfer))); }
+
+/* ---------- Typography --------------------------------------
+   Headlines move to the squared display face, uppercase, tight.
+   Body copy stays Poppins so the brand voice is unchanged. */
+[data-brand="builders"] h1,
+[data-brand="builders"] h2,
+[data-brand="builders"] h3,
+[data-brand="builders"] .section-title,
+[data-brand="builders"] .display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+/* Long-form article headings stay sentence case. Uppercase suits a short
+   marketing headline; on a body heading like "1. Cosmetic refresh —
+   $12,000 to $25,000" it just shouts and hurts scanning. */
+[data-brand="builders"] article.section h2,
+[data-brand="builders"] article.section h3,
+[data-brand="builders"] article.section h4 {
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+/* Small technical labels — eyebrows, tags, stat captions, sheet metadata. */
+[data-brand="builders"] .eyebrow,
+[data-brand="builders"] .card-tag,
+[data-brand="builders"] .project-tag,
+[data-brand="builders"] .tagline-strip,
+[data-brand="builders"] .meta {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+[data-brand="builders"] .eyebrow {
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  opacity: 0.55;
+}
+[data-brand="builders"] .eyebrow::before { background: var(--accent); opacity: 1; }
+
+/* Sheet metadata — the tiny mono labels pinned to panel corners
+   ("ZÜRICH, CH" / "EST. 2026" / "VOL." / "01-A" in the reference). */
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+/* ---------- Hairline drafting grid --------------------------
+   A faint ruled grid behind light sections, like graph paper. */
+[data-brand="builders"] .ruled {
+  position: relative;
+  background-image:
+    linear-gradient(rgba(21,24,29,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21,24,29,0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+[data-brand="builders"] .band-dark.ruled {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+}
+
+/* ============================================================
+   HEADER — mono nav with sliding pill + magnetic buttons
+   ============================================================ */
+[data-brand="builders"] .site-header {
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  border-bottom: 1px solid var(--border-soft);
+}
+[data-brand="builders"] .site-header.scrolled { box-shadow: 0 1px 0 var(--border-mid); }
+[data-brand="builders"] .nav { height: 84px; justify-content: space-between; }
+
+[data-brand="builders"] .nav-links {
+  position: relative;
+  gap: var(--space-2);
+  padding: 5px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--white) 60%, transparent);
+}
+[data-brand="builders"] .nav-links a {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  padding: 0.55rem 1.05rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+[data-brand="builders"] .nav-links a:hover { color: var(--ink); }
+[data-brand="builders"] .nav-links a.is-active { color: var(--white); }
+
+/* The pill itself — one absolutely-positioned element that JS slides
+   behind whichever link is active/hovered. */
+.nav-pill {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: calc(100% - 10px);
+  border-radius: 999px;
+  background: var(--accent);
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.42s var(--ease), width 0.42s var(--ease), opacity 0.25s var(--ease);
+  pointer-events: none;
+}
+.nav-pill.show { opacity: 1; }
+
+/* Right-hand CONTACT button, squared with a cut corner. */
+[data-brand="builders"] .nav-cta {
+  --c: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.82rem 1.3rem;
+  background: var(--ink);
+  color: var(--white);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: background 0.25s var(--ease);
+}
+[data-brand="builders"] .nav-cta:hover { background: var(--accent); }
+[data-brand="builders"] .nav-cta svg { width: 15px; height: 15px; }
+
+/* ============================================================
+   HERO SLAB — the interlocking photo / headline / accent block
+   ============================================================ */
+.hero-slab {
+  position: relative;
+  padding-block: 0;
+  min-height: 0;
+  display: block;
+  overflow: visible;
+}
+.hero-slab .hero-shell {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding-inline: var(--space-6);
+  padding-block: var(--space-8) var(--space-16);
+}
+
+/* Row 1 — the wide photo plate with the accent block biting into it. */
+.hero-plate {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  /* Deliberately short — the headline below it must be reachable without
+     scrolling on a laptop. */
+  height: clamp(240px, 31vw, 400px);
+  /* Paper, not concrete: the notch cut out of the accent block reveals this,
+     and it has to read as background rather than as another object. */
+  background: var(--paper);
+  overflow: hidden;
+}
+.hero-plate-photo {
+  position: relative;
+  overflow: hidden;
+  background: var(--concrete);
+}
+.hero-plate-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Desaturated so the blue is the only colour that shouts. */
+  filter: grayscale(1) contrast(1.06);
+  /* Overscan for the cursor parallax. Kept as small as the travel allows —
+     every extra percent is resolution the source file has to pay for.
+     motion.js READS this value, so the two can never disagree. */
+  --parallax-scale: 1.04;
+  transform: scale(var(--parallax-scale));
+  will-change: transform;
+}
+/* Empty-state when no photo is set yet. */
+.hero-plate-photo.is-empty::after {
+  content: "PHOTOGRAPHY PLACEHOLDER";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.24em;
+  color: rgba(21,24,29,0.35);
+  background:
+    repeating-linear-gradient(135deg, rgba(21,24,29,0.05) 0 2px, transparent 2px 14px),
+    var(--concrete);
+}
+
+/* The blue block. A deep 45° cut on its lower-left corner is what makes the
+   hero read as two interlocking plates rather than two rectangles. The cut
+   reveals the paper behind, so it reads as absence, not as a third shape. */
+.hero-plate-accent {
+  position: relative;
+  background: var(--accent);
+  --c: clamp(56px, 8vw, 110px);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+}
+/* Sheet number sitting in the bottom of the accent block, above the cut. */
+.hero-plate-index {
+  position: absolute;
+  right: var(--space-6);
+  bottom: var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.34);
+  letter-spacing: -0.02em;
+}
+.hero-plate-tags {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+/* Location / established strip sitting on the accent block. */
+.hero-plate-stamp {
+  position: absolute;
+  top: 0; right: 0;
+  display: flex;
+  gap: var(--space-10);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+/* Row 2 — headline on paper, lead paragraph inside the blue block. */
+.hero-statement {
+  display: grid;
+  grid-template-columns: 1.62fr 1fr;
+  background: var(--paper);
+}
+.hero-statement-main {
+  padding: clamp(var(--space-8), 4vw, var(--space-16)) clamp(var(--space-6), 3vw, var(--space-12))
+           clamp(var(--space-6), 3vw, var(--space-10)) 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-10);
+}
+.hero-statement-main h1 {
+  font-size: clamp(1.9rem, 1rem + 3.4vw, 4.1rem);
+  line-height: 1.02;
+  margin: 0;
+}
+.hero-statement-main h1 .accent { color: var(--accent); }
+.hero-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+.hero-foot p {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+  max-width: 46ch;
+  margin: 0;
+}
+/* Panel carrying the supporting paragraph, notched bottom-left so it locks
+   into the headline block above it.
+
+   Deliberately GRAPHITE, not accent: it sits directly beneath the blue
+   hero-plate-accent block, and when both were blue the two merged into one
+   oversized slab running the height of the hero. The reference does the
+   same thing — colour block on top, near-black below. */
+.hero-statement-aside {
+  position: relative;
+  background: var(--graphite);
+  color: var(--white);
+  padding: clamp(var(--space-6), 3vw, var(--space-10));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer)));
+}
+.hero-statement-aside p {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.75;
+  margin: 0;
+}
+.hero-statement-aside .meta {
+  position: absolute;
+  bottom: var(--space-4);
+  right: var(--space-6);
+  color: var(--white);
+  opacity: 0.8;
+}
+
+/* Hero action buttons sit on the paper under the headline. */
+.hero-slab .hero-actions { margin-top: var(--space-8); }
+
+/* ============================================================
+   STAT GRID — four blue tiles + one concrete text panel
+   ============================================================ */
+.stat-band {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.stat-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.stat-tile {
+  --c: 22px;
+  background: var(--accent);
+  color: var(--white);
+  padding: var(--space-8);
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  transition: background 0.3s var(--ease);
+}
+.stat-tile:hover { background: var(--accent-hover); }
+.stat-tile .num {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 1.2rem + 2.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.stat-tile .lbl {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+/* The grey panel that sits beside the tiles carrying the section headline. */
+.stat-copy {
+  --c: 30px;
+  background: var(--concrete);
+  padding: clamp(var(--space-8), 3vw, var(--space-12));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%);
+}
+.stat-copy h2 {
+  font-size: clamp(1.4rem, 0.9rem + 1.9vw, 2.5rem);
+  line-height: 1.05;
+  margin: 0;
+}
+.stat-copy p { font-size: var(--text-sm); color: var(--text-soft); margin: 0; }
+
+/* ============================================================
+   SERVICE MATRIX — 2x2 dark cells with caption bars
+   ============================================================ */
+.matrix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+.matrix-cell {
+  --c: 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--vb-navy);
+  color: var(--white);
+  overflow: hidden;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: transform 0.35s var(--ease);
+}
+.matrix-cell:hover { transform: translateY(-4px); }
+/* Blue "hero" cell — first item in the grid reads as the featured one. */
+.matrix-cell.is-featured { background: var(--accent); }
+.matrix-figure {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  padding: var(--space-8);
+  /* faint blueprint grid inside each cell */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.07) 1px, transparent 1px);
+  background-size: 34px 34px;
+}
+.matrix-figure svg {
+  width: clamp(64px, 9vw, 104px);
+  height: auto;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 1.25;
+  opacity: 0.95;
+}
+.matrix-cell h3 {
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  padding: 0 var(--space-6) var(--space-4);
+  margin: 0;
+}
+.matrix-caption {
+  margin-top: auto;
+  background: rgba(0,0,0,0.34);
+  padding: var(--space-4) var(--space-6);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.78);
+}
+.matrix-cell.is-featured .matrix-caption { background: rgba(0,0,0,0.22); }
+
+/* Left-hand intro column beside the matrix. */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: 0.72fr 1.28fr;
+  gap: clamp(var(--space-6), 3vw, var(--space-12));
+  align-items: start;
+}
+
+/* ============================================================
+   PRINCIPLES — headline + photo card + accordion
+   ============================================================ */
+.principles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(var(--space-6), 3vw, var(--space-12));
+  align-items: start;
+  border-top: 1px solid var(--border-mid);
+  padding-top: var(--space-10);
+}
+.principles h2 {
+  font-size: clamp(1.4rem, 0.9rem + 1.9vw, 2.4rem);
+  line-height: 1.06;
+  margin: 0;
+}
+/* The headline column is much shorter than the accordion beside it, which
+   left a large dead area. Pin it so it travels with the list instead. */
+.principles > :first-child {
+  position: sticky;
+  top: 120px;
+}
+@media (max-width: 1020px) {
+  .principles > :first-child { position: static; }
+}
+.principle-lead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-6);
+  align-items: start;
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--border-soft);
+}
+.principle-lead h4 {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2);
+}
+.principle-lead p { font-size: var(--text-sm); color: var(--text-soft); margin: 0; }
+.principle-lead img {
+  width: clamp(96px, 12vw, 150px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+}
+/* Accordion rows — hairline separated, plus/minus on the right. */
+.principle-row {
+  border-bottom: 1px solid var(--border-soft);
+}
+.principle-row summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  transition: color 0.2s var(--ease);
+}
+.principle-row summary::-webkit-details-marker { display: none; }
+.principle-row summary:hover { color: var(--accent); }
+.principle-row summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--accent);
+  transition: transform 0.3s var(--ease);
+}
+.principle-row[open] summary::after { content: "−"; }
+.principle-row p {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+  padding-bottom: var(--space-6);
+  max-width: 56ch;
+  margin: 0;
+}
+
+/* ============================================================
+   SHOWCASE — horizontal scrolling project rail
+   ============================================================ */
+.showcase-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-8);
+  margin-bottom: var(--space-8);
+}
+.showcase-head h2 {
+  font-size: clamp(1.4rem, 0.9rem + 1.9vw, 2.4rem);
+  line-height: 1.06;
+  margin: 0;
+}
+.rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(clamp(240px, 30vw, 380px), 1fr);
+  gap: var(--space-4);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: var(--space-4);
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail-item {
+  position: relative;
+  scroll-snap-align: start;
+  background: var(--concrete);
+  overflow: hidden;
+}
+.rail-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.45s var(--ease), transform 0.6s var(--ease);
+}
+.rail-item:hover img { filter: grayscale(0) contrast(1); transform: scale(1.04); }
+.rail-tag {
+  position: absolute;
+  top: 0; left: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.85rem;
+}
+.rail-foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--paper);
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.rail-foot .plus {
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+.rail-nav { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+.rail-nav button {
+  width: 38px; height: 32px;
+  display: grid; place-items: center;
+  border: 1px solid var(--border-mid);
+  color: var(--ink);
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+.rail-nav button:hover { background: var(--accent); border-color: var(--accent); color: var(--white); }
+.rail-nav svg { width: 15px; height: 15px; }
+
+/* ============================================================
+   CUTOUT BAND — die-cut silhouette on paper
+   ============================================================
+   excavator-cutout.png is a pure-black silhouette with a real alpha
+   channel (79% transparent). Rather than place it as a picture, the
+   PNG is used as a MASK over a solid fill, so the shape takes a brand
+   token instead of the file's own black. Two things fall out of that:
+   the colour is themeable, and the silhouette's ground line can be
+   filled with the exact navy of the dark band underneath so the two
+   read as one continuous mass.
+
+   The band shows only the lower ~2/3 of the artwork (mask-position:
+   bottom) — the upper third is empty sky and just wasted height.
+   ============================================================ */
+.cutout-band {
+  position: relative;
+  background: var(--paper);
+  /* Kisses the dark band below; the -1px closes any sub-pixel seam. */
+  margin-bottom: -1px;
+  overflow: hidden;
+}
+
+/* ---- Layer BEHIND the silhouette ---------------------------
+   Because .fig is a real alpha mask, anything painted underneath is
+   genuinely occluded by the machine's outline — the word and rules are
+   physically interrupted where the boom, cab, and tracks fall. That is
+   the whole point: it proves the shape is a cut-out rather than a
+   rectangular picture.
+
+   No parallax runs on this band, so nothing can drift out of register
+   the way a faked text mask would. */
+.cutout-behind {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+.cutout-word {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 10.5vw, 11rem);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  white-space: nowrap;
+  /* A shade darker than --concrete. The word has to be quiet enough to stay
+     a background texture, but strong enough that the break where the machine
+     crosses it is unmistakable — that break is the entire effect. */
+  color: color-mix(in srgb, var(--ink) 19%, var(--paper));
+  user-select: none;
+}
+/* Hairline rules that run the full width and get cut by the machine. */
+.cutout-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--y, 50%);
+  height: 1px;
+  background: rgba(21, 24, 29, 0.18);
+}
+.cutout-rule.is-accent { background: var(--accent); height: 2px; }
+
+/* The masked silhouette paints OVER the layer above. */
+.cutout-band .fig { position: relative; z-index: 1; }
+.cutout-band .fig {
+  /* The artwork's topmost opaque pixel is at y=339 of 900, so the shape
+     occupies only the bottom 561px. Cropping to exactly that ratio shows
+     the whole machine with no empty sky — and because it is a ratio rather
+     than a fixed height, it can never sever the boom at any viewport width.
+     (1800 / 561 = the visible portion of the source PNG.) */
+  aspect-ratio: 1800 / 561;
+  min-height: 150px;
+  background: var(--vb-navy);
+  -webkit-mask-image: url("images/projects/excavator-cutout.png");
+  mask-image: url("images/projects/excavator-cutout.png");
+  -webkit-mask-size: 100% auto;
+  mask-size: 100% auto;
+  -webkit-mask-position: center bottom;
+  mask-position: center bottom;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ============================================================
+   DARK BAND + FOOTER CTA
+   ============================================================ */
+.band-dark { position: relative; overflow: hidden; }
+.band-dark .band-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.band-dark .band-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) brightness(0.42);
+}
+.band-dark .container { position: relative; z-index: 1; }
+.band-dark h2 {
+  font-size: clamp(1.6rem, 1rem + 2.4vw, 3rem);
+  line-height: 1.06;
+  max-width: 18ch;
+}
+.band-note {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.75;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.72);
+  max-width: 42ch;
+}
+
+/* The blue closing block with the site index list. */
+.close-block {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--accent);
+  color: var(--white);
+}
+.close-block-copy {
+  padding: clamp(var(--space-8), 4vw, var(--space-16));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+.close-block-copy h2 {
+  font-size: clamp(1.3rem, 0.9rem + 1.6vw, 2.2rem);
+  line-height: 1.08;
+  margin: 0;
+}
+.close-index {
+  padding: clamp(var(--space-8), 4vw, var(--space-16));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.close-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.28);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: padding-left 0.28s var(--ease), opacity 0.2s var(--ease);
+}
+.close-index a::after { content: "→"; opacity: 0; transition: opacity 0.25s var(--ease); }
+.close-index a:hover { padding-left: 0.7rem; }
+.close-index a:hover::after { opacity: 1; }
+
+/* A squared "ghost on blue" button for use inside accent blocks. */
+.btn-on-accent {
+  --c: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.8rem 1.25rem;
+  background: var(--ink-black);
+  color: var(--white);
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: background 0.25s var(--ease);
+}
+.btn-on-accent:hover { background: var(--white); color: var(--ink-black); }
+
+/* ============================================================
+   BUTTONS / CARDS / GALLERY — re-skin for the light theme
+   ============================================================ */
+[data-brand="builders"] .btn {
+  --c: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.4rem;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+}
+[data-brand="builders"] .btn-primary { box-shadow: none; }
+[data-brand="builders"] .btn-primary:hover { transform: none; background: var(--ink); }
+[data-brand="builders"] .btn-ghost {
+  border: 1px solid var(--border-mid);
+  color: var(--ink);
+}
+[data-brand="builders"] .btn-ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+/* Cards become flat plates with a cut corner and a hairline border. */
+[data-brand="builders"] .card {
+  --c: 20px;
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
+}
+[data-brand="builders"] .card:hover { transform: translateY(-4px); background: var(--white); }
+[data-brand="builders"] .card::after { height: 2px; }
+[data-brand="builders"] .card h3 { font-size: 1rem; letter-spacing: 0.02em; }
+[data-brand="builders"] .card .card-tag { letter-spacing: 0.16em; }
+[data-brand="builders"] .card .card-link {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-brand="builders"] .project,
+[data-brand="builders"] .stat-card,
+[data-brand="builders"] .cta-box,
+[data-brand="builders"] .blog-hero,
+[data-brand="builders"] .blog-figure,
+[data-brand="builders"] .faq-item,
+[data-brand="builders"] .chat-panel { border-radius: 0; }
+
+[data-brand="builders"] .project { background: var(--white); }
+[data-brand="builders"] .project-photo { filter: grayscale(1) contrast(1.04); transition: filter 0.45s var(--ease); }
+[data-brand="builders"] .project:hover .project-photo { filter: grayscale(0) contrast(1); }
+[data-brand="builders"] .project-meta h4 { color: var(--ink); }
+[data-brand="builders"] .stat-card { background: var(--concrete); border-color: transparent; }
+[data-brand="builders"] .values { background: color-mix(in srgb, var(--concrete) 45%, var(--paper)); }
+[data-brand="builders"] .value .v-icon {
+  border-radius: 0;
+  background: var(--accent);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+[data-brand="builders"] .cta-box {
+  background: var(--concrete);
+  border-color: transparent;
+}
+
+/* Service-area map, now drawn on paper.
+   .map-wrap's base rule is color-mix(var(--bg) 55%, #000) — that darkened
+   the navy on the old dark theme, but against paper it mixes to a muddy
+   mid-grey. Repainted here. (.area-list li and .chat-msg.bot share the
+   same pattern and are already handled above.) */
+[data-brand="builders"] .map-wrap {
+  background: var(--white);
+  border-color: var(--border-soft);
+}
+[data-brand="builders"] .tx-outline { stroke: rgba(21,24,29,0.35); }
+[data-brand="builders"] .tx-label { fill: var(--ink); }
+[data-brand="builders"] .tx-city { fill: var(--white); stroke: var(--accent); }
+[data-brand="builders"] .dot-city { background: var(--white); }
+[data-brand="builders"] .area-list li {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border-soft);
+  border-radius: 0;
+}
+
+/* Chat widget on a light page. */
+[data-brand="builders"] .chat-launcher {
+  --c: 14px;
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%);
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 32%, transparent);
+}
+[data-brand="builders"] .chat-launcher:hover { transform: translateY(-3px); }
+[data-brand="builders"] .badge-soon { border-radius: 0; }
+[data-brand="builders"] .chat-panel { box-shadow: 0 24px 60px rgba(21,24,29,0.22); }
+[data-brand="builders"] .chat-msg.bot { background: var(--concrete); color: var(--ink); }
+[data-brand="builders"] .chat-inputbar textarea { color: var(--ink); }
+[data-brand="builders"] .chat-inputbar button.chat-attach:hover { color: var(--ink); }
+/* ============================================================
+   SERVICE-PAGE HERO — light rework
+   ============================================================
+   The 9 service pages all share the same markup:
+     .hero.service-hero > .hero-bg + .hero-grid + .hero-inner
+   Those two backdrop layers were built for the dark theme (a blue
+   radial glow over navy). On paper the glow reads as a stain, so
+   both are repurposed: .hero-grid becomes the drafting grid and
+   .hero-bg becomes the chamfered blue slab on the right edge.
+   ============================================================ */
+[data-brand="builders"] .hero.service-hero {
+  min-height: 0;
+  padding-block: clamp(var(--space-12), 8vw, var(--space-24));
+  border-bottom: 1px solid var(--border-soft);
+}
+[data-brand="builders"] .hero.service-hero .hero-bg {
+  background: var(--accent);
+  inset: 0 0 0 auto;
+  width: clamp(70px, 12vw, 190px);
+  /* Chamfered top-left corner only — a calm slab, not a diagonal wedge. */
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% 100%, 0 100%, 0 var(--chamfer));
+  opacity: 1;
+}
+[data-brand="builders"] .hero.service-hero .hero-grid {
+  background-image:
+    linear-gradient(rgba(21,24,29,0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(21,24,29,0.055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: none;
+  opacity: 1;
+}
+/* NOTE: on service pages .hero-inner and .container are the SAME element
+   (<div class="container hero-inner">). Setting max-width here shrinks the
+   container and, with margin-inline:auto, centres the whole column away
+   from the page gutter. Constrain the copy instead, never the wrapper. */
+[data-brand="builders"] .hero.service-hero h1 {
+  margin-bottom: var(--space-6);
+  max-width: 18ch;
+}
+[data-brand="builders"] .hero.service-hero .hero-lead { max-width: 58ch; }
+[data-brand="builders"] .tagline-strip { letter-spacing: 0.16em; }
+
+@media (max-width: 720px) {
+  /* The slab would crowd the copy on a phone. */
+  [data-brand="builders"] .hero.service-hero .hero-bg { display: none; }
+}
+
+/* ---- Service-page photo plate -------------------------------
+   Opt-in band that sits ABOVE a service page's text hero, reusing the
+   homepage's .hero-plate / .hero-plate-photo / .hero-plate-accent
+   components verbatim. Purely additive — a page without one is
+   unchanged — so scopes with a strong photograph get the plate and the
+   rest keep the plain text hero.
+
+   When a plate IS present the text hero drops its own blue slab, or
+   the page would show two competing blue blocks stacked. */
+.service-plate .hero-shell {
+  width: 100%;
+  max-width: var(--content);
+  margin-inline: auto;
+  padding: var(--space-8) var(--space-6) 0;
+}
+main:has(.service-plate) .hero.service-hero {
+  padding-block: clamp(var(--space-8), 5vw, var(--space-16));
+  border-bottom: 1px solid var(--border-soft);
+}
+main:has(.service-plate) .hero.service-hero .hero-bg { display: none; }
+
+/* The old hero drew copy over an animated dark blueprint canvas and needed a
+   halo to stay legible. On paper that halo just looks like a smudge. */
+[data-brand="builders"] .hero:not(.service-hero) .eyebrow,
+[data-brand="builders"] .hero:not(.service-hero) h1,
+[data-brand="builders"] .hero:not(.service-hero) .hero-lead,
+[data-brand="builders"] .hero:not(.service-hero) .tagline-strip { text-shadow: none; }
+
+[data-brand="builders"] .site-footer { border-top: 1px solid var(--border-mid); }
+[data-brand="builders"] .footer-links a,
+[data-brand="builders"] .footer-copy,
+[data-brand="builders"] .contact-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+[data-brand="builders"] .footer-social a { border-radius: 0; }
+
+/* ============================================================
+   CUSTOM CURSOR
+   ============================================================
+   Only engages for a real mouse (pointer: fine) and only once JS
+   adds html.has-cursor — so touch, keyboard, and no-JS users always
+   keep the native cursor. Text inputs keep the I-beam.
+   ============================================================ */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  border-radius: 50%;
+  transform: translate3d(-50%, -50%, 0);
+  will-change: transform;
+}
+.cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--accent);
+}
+.cursor-ring {
+  width: 34px; height: 34px;
+  border: 1px solid var(--accent);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease),
+              background 0.25s var(--ease), opacity 0.25s var(--ease);
+}
+.cursor-ring.is-hover {
+  width: 56px; height: 56px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.cursor-ring.is-down { width: 26px; height: 26px; }
+
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor summary,
+  html.has-cursor [role="button"] { cursor: none; }
+  html.has-cursor input,
+  html.has-cursor textarea { cursor: text; }
+}
+/* Never show the custom cursor to touch users or reduced-motion users. */
+@media (pointer: coarse) {
+  .cursor-dot, .cursor-ring { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cursor-dot, .cursor-ring { display: none; }
+  html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: auto; }
+}
+
+/* ============================================================
+   REVEAL — replaces the soft fade with a clipped wipe
+   ============================================================ */
+html.js [data-brand="builders"] .reveal,
+html.js [data-brand="builders"] .reveal-up {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s var(--ease), transform 0.75s var(--ease);
+}
+html.js [data-brand="builders"] .reveal.in,
+html.js [data-brand="builders"] .reveal-up.in { opacity: 1; transform: none; }
+
+/* Stagger children of a revealed group. */
+html.js [data-brand="builders"] .reveal-group > * {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: none; }
+
+/* ============================================================
+   RESPONSIVE — redesign components
+   ============================================================ */
+@media (max-width: 1020px) {
+  .matrix-layout { grid-template-columns: 1fr; }
+  .principles { grid-template-columns: 1fr; }
+  .stat-band { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  [data-brand="builders"] .nav { height: 68px; }
+  /* The pill rail is desktop-only; mobile falls back to the dropdown. */
+  [data-brand="builders"] .nav-links {
+    /* The desktop pill rail sets position:relative outside any media query,
+       which overrode the base mobile dropdown's position:fixed — the panel
+       fell back into flow as a flex child of the header and rendered
+       half-width under the logo. Restore the fixed dropdown. */
+    position: fixed;
+    border: none;
+    border-radius: 0;
+    background: var(--paper);
+    padding: var(--space-8) var(--space-6);
+    inset: 68px 0 auto 0;
+  }
+  [data-brand="builders"] .nav-links a { font-size: 0.9rem; padding: 0.4rem 0; }
+  .nav-pill { display: none; }
+  [data-brand="builders"] .nav-cta { display: none; }
+
+  .hero-plate { grid-template-columns: 1fr; min-height: 0; }
+  .hero-plate-photo { aspect-ratio: 16 / 10; }
+  .hero-plate-accent { min-height: 120px; clip-path: none; }
+  .hero-statement { grid-template-columns: 1fr; }
+  .hero-statement-main { padding: var(--space-8) 0; }
+  .hero-statement-aside { clip-path: none; }
+  .hero-foot { flex-direction: column; align-items: flex-start; gap: var(--space-6); }
+
+  .stat-tiles { grid-template-columns: 1fr 1fr; }
+  .matrix { grid-template-columns: 1fr; }
+  .close-block { grid-template-columns: 1fr; }
+  .close-index { padding-top: 0; }
+  .principle-lead { grid-template-columns: 1fr; }
+  .principle-lead img { width: 100%; aspect-ratio: 16/9; }
+}
+
+@media (max-width: 520px) {
+  .stat-tiles { grid-template-columns: 1fr; }
+  .hero-plate-stamp { position: static; justify-content: space-between; padding: var(--space-3) var(--space-4); }
 }

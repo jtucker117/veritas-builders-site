@@ -36,6 +36,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="../images/favicon-16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="../images/apple-touch-icon.png" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
 
   <script type="application/ld+json">
@@ -49,7 +50,7 @@
     "publisher": {
       "@type": "Organization",
       "name": "Veritas Builders",
-      "logo": { "@type": "ImageObject", "url": "https://www.veritasbuilderstx.com/images/veritas-builders-logo.png" }
+      "logo": { "@type": "ImageObject", "url": "https://www.veritasbuilderstx.com/images/veritas-builders-logo-black.png" }
     },
     "image": "https://www.veritasbuilderstx.com/images/projects/what-commercial-site-development-includes.jpg",
     "mainEntityOfPage": "https://www.veritasbuilderstx.com/blog/what-commercial-site-development-includes"
@@ -73,16 +74,21 @@
   <header class="site-header" id="header">
     <div class="container nav">
       <a href="/" class="logo" aria-label="Veritas Builders home">
-        <img src="../images/veritas-builders-logo.png" alt="Veritas Builders" style="height:42px;width:auto" />
+        <img src="../images/veritas-builders-logo-black.png" alt="Veritas Builders" style="height:42px;width:auto" />
       </a>
-      <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <nav class="nav-links" id="navLinks" aria-label="Primary" data-pill>
         <a href="/services">Services</a>
+        <a href="/#work">Work</a>
         <a href="/#process">Process</a>
         <a href="/#why">Why Us</a>
         <a href="/blog/">Blog</a>
-        <a href="/#contact">Contact</a>
-        <a href="https://veritasgrouptx.com/" class="back-link">← Veritas Ventures</a>
+        <a href="https://veritasgrouptx.com/" class="back-link">Ventures</a>
       </nav>
+
+      <a href="/#contact" class="nav-cta" data-magnetic>
+        Contact
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
       <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
@@ -213,7 +219,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <a href="/" class="logo" aria-label="Veritas Builders home">
-        <img src="../images/veritas-builders-logo.png" alt="Veritas Builders" style="height:34px;width:auto" />
+        <img src="../images/veritas-builders-logo-black.png" alt="Veritas Builders" style="height:34px;width:auto" />
       </a>
             <nav class="footer-links" aria-label="Footer">
         <a href="/services">Services</a>
@@ -239,5 +245,6 @@
   </footer>
 
   <script src="../main.js"></script>
+  <script src="../motion.js"></script>
 </body>
 </html>
