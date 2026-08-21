@@ -1440,7 +1440,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Desaturated so the blue is the only colour that shouts. */
+  /* Desaturated so the blue is the only colour that shouts; the shared
+     photo treatment lower down restores colour on hover. */
   filter: grayscale(1) contrast(1.06);
   /* Overscan for the cursor parallax. Kept as small as the travel allows —
      every extra percent is resolution the source file has to pay for.
@@ -2524,3 +2525,31 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
   .principles { grid-template-columns: 1fr; }
   .principles .principle-lead img { aspect-ratio: 16 / 9; }
 }
+
+/* ============================================================
+   ONE PHOTO TREATMENT SITEWIDE
+   ============================================================
+   Every photograph is desaturated at rest and comes to full colour
+   under the pointer. The rail, project tiles and matrix cells already
+   behaved this way; the hero plates, card thumbnails and the safety
+   photo did not, so photos read inconsistently from section to
+   section. This brings the stragglers in line.
+
+   Deliberately excluded: the dark band backdrop (a texture behind
+   white text, not a picture) and in-article blog images, where
+   requiring a hover to see a photograph in colour would work against
+   someone reading.
+   ============================================================ */
+[data-brand="builders"] .card-thumb img,
+[data-brand="builders"] .principle-lead img,
+[data-brand="builders"] .hero-plate-photo img {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.45s var(--ease), transform 0.6s var(--ease);
+}
+[data-brand="builders"] .card:hover .card-thumb img,
+[data-brand="builders"] .principle-lead:hover img,
+[data-brand="builders"] .hero-plate-photo:hover img {
+  filter: grayscale(0) contrast(1);
+}
+/* The blog listing shares .card-thumb; its covers follow the same rule,
+   which is what we want — those are cards, not article content. */
