@@ -334,6 +334,29 @@
               <h3>Project Management</h3>
               <p class="matrix-caption">Estimating, scheduling, permitting and on-site oversight.</p>
             </article>
+
+            <!-- Spans both columns: an odd fifth cell in a 2-up grid reads as a
+                 gap otherwise. Drop an <img> into .matrix-figure to swap the
+                 line icon for a photograph (see .matrix-figure in styles.css). -->
+            <article class="matrix-cell is-wide" style="--i:4">
+              <div class="matrix-figure">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <rect x="20" y="38" width="34" height="40" rx="3" />
+                  <path d="M20 48h34" />
+                  <path d="M54 58h12a6 6 0 0 0 6-6V40" />
+                  <circle cx="72" cy="34" r="6" />
+                  <path d="M28 78v6M46 78v6" />
+                </svg>
+              </div>
+              <div class="matrix-body">
+                <h3>Oil &amp; Lubricant Systems</h3>
+                <p class="matrix-caption">
+                  Waste-oil tanks, oil and air lines, dispensers, bulk bins and
+                  compressors for quick-lube and tire shops &mdash; plus spill
+                  clean-up, tank removal and haul-off.
+                </p>
+              </div>
+            </article>
           </div>
 
         </div>
@@ -411,18 +434,16 @@
           <div>
             <span class="eyebrow">How We Work</span>
             <h2>Every project guided by proven principles.</h2>
+            <!-- Safety lead + photo live in the heading column: it was half the
+                 section width with nothing under a two-line title. -->
+            <div class="principle-lead">
+              <h4>Safety First</h4>
+              <p>Safety and compliance on every site, every day.</p>
+              <img src="images/projects/principles-safety-thumb.jpg" alt="Veritas Builders crew working a sanitary sewer trench on a Texas commercial site" loading="lazy" />
+            </div>
           </div>
 
           <div>
-            <div class="principle-lead">
-              <div>
-                <h4>Safety First</h4>
-                <p>Safety and compliance on every site, every day.</p>
-              </div>
-              <img src="images/projects/principles-safety-thumb.jpg"
-                   alt="Veritas Builders crew working a sanitary sewer trench on a Texas commercial site" loading="lazy" />
-            </div>
-
             <details class="principle-row">
               <summary>Consult &amp; Estimate</summary>
               <p>A line-item estimate before anything starts. You see exactly what you&rsquo;re paying for.</p>

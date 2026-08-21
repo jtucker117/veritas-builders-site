@@ -1913,7 +1913,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 .cutout-word {
   position: absolute;
-  left: 50%;
+  /* Pushed right of centre: the excavator sits left-of-centre, so a
+     centred word had its middle third swallowed. This clears more of it
+     while keeping the machine crossing the letters, which is the point. */
+  left: 58%;
   top: 56%;
   transform: translate(-50%, -50%);
   font-family: var(--font-display);
@@ -1926,7 +1929,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   /* A shade darker than --concrete. The word has to be quiet enough to stay
      a background texture, but strong enough that the break where the machine
      crosses it is unmistakable — that break is the entire effect. */
-  color: color-mix(in srgb, var(--ink) 19%, var(--paper));
+  color: color-mix(in srgb, var(--ink) 26%, var(--paper));
   user-select: none;
 }
 /* Hairline rules that run the full width and get cut by the machine. */
@@ -2425,4 +2428,99 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
   text-transform: uppercase;
   color: var(--text-faint);
   margin: 0;
+}
+
+/* ---- Matrix cells: photographs -------------------------------
+   Each cell shows a line icon until a real photograph exists. Drop an
+   <img> into .matrix-figure and it takes over — the icon hides itself,
+   no class needed:
+
+     <div class="matrix-figure">
+       <img src="images/projects/xxx.jpg" alt="..." loading="lazy" />
+       <svg …>…</svg>          <- kept as the fallback
+     </div>
+
+   Photos are desaturated and darkened so the white heading and caption
+   stay readable over them, and come up to full colour on hover like the
+   project rail. */
+.matrix-figure img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.05) brightness(0.55);
+  transition: filter 0.5s var(--ease), transform 0.6s var(--ease);
+}
+.matrix-cell:hover .matrix-figure img {
+  filter: grayscale(0) contrast(1) brightness(0.7);
+  transform: scale(1.04);
+}
+/* When a photo is present the icon and the blueprint grid step aside. */
+.matrix-figure:has(img) svg { display: none; }
+.matrix-figure:has(img) { background-image: none; }
+
+/* ---- Fifth cell spans the grid -------------------------------
+   Five items in a 2-up grid leaves a hole; the wide cell fills the row
+   and gives the newest service line some weight. */
+.matrix-cell.is-wide {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  align-items: stretch;
+}
+.matrix-cell.is-wide .matrix-figure {
+  aspect-ratio: auto;
+  flex: 0 0 clamp(150px, 26%, 260px);
+  padding: var(--space-6);
+}
+.matrix-cell.is-wide .matrix-figure svg { width: clamp(52px, 6vw, 80px); }
+.matrix-cell.is-wide .matrix-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  flex: 1;
+}
+.matrix-cell.is-wide .matrix-body h3 {
+  padding: var(--space-8) var(--space-6) var(--space-3) 0;
+  font-size: 1.05rem;
+}
+.matrix-cell.is-wide .matrix-caption {
+  margin-top: 0;
+  margin-bottom: auto;
+  background: none;
+  padding: 0 var(--space-8) var(--space-8) 0;
+  max-width: 60ch;
+}
+
+@media (max-width: 720px) {
+  .matrix-cell.is-wide { flex-direction: column; }
+  .matrix-cell.is-wide .matrix-figure {
+    flex: none;
+    aspect-ratio: 16 / 10;
+  }
+  .matrix-cell.is-wide h3 { padding-top: 0; }
+}
+
+/* ---- Principles: fill the left column ------------------------
+   The heading column was half the section width with nothing under a
+   two-line title, so the section read as a large empty rectangle beside
+   a list. The Safety First lead and its photograph now sit under the
+   heading, and the columns are re-weighted toward the accordion. */
+.principles { grid-template-columns: 0.85fr 1.15fr; }
+.principles .principle-lead {
+  display: block;
+  margin-top: clamp(var(--space-8), 4vw, var(--space-12));
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.principles .principle-lead img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-6);
+}
+.principles .principle-lead h4 { margin-bottom: var(--space-2); }
+
+@media (max-width: 1020px) {
+  .principles { grid-template-columns: 1fr; }
+  .principles .principle-lead img { aspect-ratio: 16 / 9; }
 }
