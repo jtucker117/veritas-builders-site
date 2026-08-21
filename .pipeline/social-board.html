@@ -1,0 +1,1433 @@
+<title>Veritas Builders — Social Post Board</title>
+
+<style>
+  :root {
+    --accent: #0066FF;
+    --accent-soft: rgba(0, 102, 255, 0.10);
+    --accent-line: rgba(0, 102, 255, 0.28);
+
+    --real: #0E9F6E;
+    --real-soft: rgba(14, 159, 110, 0.12);
+    --example: #B45309;
+    --example-soft: rgba(180, 83, 9, 0.12);
+    --graphic: #6D28D9;
+    --graphic-soft: rgba(109, 40, 217, 0.12);
+
+    --bg: #F5F7FA;
+    --panel: #FFFFFF;
+    --panel-2: #EEF2F7;
+    --ink: #0A1520;
+    --ink-2: #3D4E5E;
+    --ink-3: #6B7E90;
+    --line: rgba(10, 21, 32, 0.11);
+    --line-soft: rgba(10, 21, 32, 0.06);
+
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #4D94FF;
+      --accent-soft: rgba(77, 148, 255, 0.14);
+      --accent-line: rgba(77, 148, 255, 0.34);
+
+      --real: #34D399;
+      --real-soft: rgba(52, 211, 153, 0.14);
+      --example: #FBBF24;
+      --example-soft: rgba(251, 191, 36, 0.14);
+      --graphic: #A78BFA;
+      --graphic-soft: rgba(167, 139, 250, 0.14);
+
+      --bg: #00111F;
+      --panel: #0B1D2C;
+      --panel-2: #14293B;
+      --ink: #EAF2F9;
+      --ink-2: #A8BDD0;
+      --ink-3: #7590A8;
+      --line: rgba(234, 242, 249, 0.13);
+      --line-soft: rgba(234, 242, 249, 0.07);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --accent: #4D94FF;
+    --accent-soft: rgba(77, 148, 255, 0.14);
+    --accent-line: rgba(77, 148, 255, 0.34);
+    --real: #34D399;
+    --real-soft: rgba(52, 211, 153, 0.14);
+    --example: #FBBF24;
+    --example-soft: rgba(251, 191, 36, 0.14);
+    --graphic: #A78BFA;
+    --graphic-soft: rgba(167, 139, 250, 0.14);
+    --bg: #00111F;
+    --panel: #0B1D2C;
+    --panel-2: #14293B;
+    --ink: #EAF2F9;
+    --ink-2: #A8BDD0;
+    --ink-3: #7590A8;
+    --line: rgba(234, 242, 249, 0.13);
+    --line-soft: rgba(234, 242, 249, 0.07);
+  }
+
+  :root[data-theme="light"] {
+    --accent: #0066FF;
+    --accent-soft: rgba(0, 102, 255, 0.10);
+    --accent-line: rgba(0, 102, 255, 0.28);
+    --real: #0E9F6E;
+    --real-soft: rgba(14, 159, 110, 0.12);
+    --example: #B45309;
+    --example-soft: rgba(180, 83, 9, 0.12);
+    --graphic: #6D28D9;
+    --graphic-soft: rgba(109, 40, 217, 0.12);
+    --bg: #F5F7FA;
+    --panel: #FFFFFF;
+    --panel-2: #EEF2F7;
+    --ink: #0A1520;
+    --ink-2: #3D4E5E;
+    --ink-3: #6B7E90;
+    --line: rgba(10, 21, 32, 0.11);
+    --line-soft: rgba(10, 21, 32, 0.06);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ---------- masthead ---------- */
+  header.top {
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    padding: 28px 0 22px;
+    margin-bottom: 0;
+  }
+  .top-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  h1 {
+    font-size: clamp(24px, 4vw, 32px);
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    font-weight: 680;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .sub {
+    color: var(--ink-2);
+    font-size: 14px;
+    margin: 8px 0 0;
+    max-width: 62ch;
+  }
+  .counter {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+  .counter b {
+    color: var(--ink);
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- how-to ---------- */
+  .howto {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin: 22px 0 0;
+    font-size: 13.5px;
+    color: var(--ink-2);
+  }
+  .howto b { color: var(--ink); }
+  .howto ol { margin: 8px 0 0; padding-left: 20px; }
+  .howto li { margin: 4px 0; }
+
+  /* ---------- filters ---------- */
+  .filters {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0 12px;
+    margin: 24px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .fgroup { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fsep {
+    width: 1px; height: 20px; background: var(--line);
+    margin: 0 4px;
+  }
+  button.chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: background .13s, color .13s, border-color .13s;
+  }
+  button.chip:hover { border-color: var(--accent-line); color: var(--ink); }
+  button.chip[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  :root[data-theme="dark"] button.chip[aria-pressed="true"],
+  button.chip[aria-pressed="true"] { color: #fff; }
+  @media (prefers-color-scheme: dark) {
+    button.chip[aria-pressed="true"] { color: #04121D; }
+  }
+  :root[data-theme="dark"] button.chip[aria-pressed="true"] { color: #04121D; }
+  :root[data-theme="light"] button.chip[aria-pressed="true"] { color: #fff; }
+
+  input.search {
+    flex: 1 1 160px;
+    min-width: 140px;
+    font-family: var(--sans);
+    font-size: 13px;
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink);
+  }
+  input.search::placeholder { color: var(--ink-3); }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- post card ---------- */
+  .post {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    margin-top: 16px;
+    overflow: hidden;
+    transition: border-color .2s, background .2s;
+  }
+  .post.done {
+    border-color: var(--line-soft);
+    background: transparent;
+  }
+  .post.done .phead { border-bottom-color: transparent; }
+  .post.done .pid,
+  .post.done .ptitle { color: var(--ink-3); }
+  .post.done .tag { opacity: 0.45; }
+
+  /* collapse: 1fr -> 0fr animates cleanly at unknown height */
+  .pwrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows .3s cubic-bezier(.4, 0, .2, 1);
+  }
+  .post.done .pwrap { grid-template-rows: 0fr; }
+  .post.done.peek .pwrap { grid-template-rows: 1fr; }
+  .pwrap > .pbody { overflow: hidden; min-height: 0; }
+
+  .doneflag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--real);
+    white-space: nowrap;
+  }
+  button.peek {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+  }
+  button.peek:hover { color: var(--accent); border-color: var(--accent-line); }
+
+  .phead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .pid {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink);
+  }
+  .ptitle {
+    font-size: 14.5px;
+    font-weight: 560;
+    letter-spacing: -0.008em;
+    flex: 1 1 200px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 5px;
+    background: var(--panel-2);
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .tag.real     { background: var(--real-soft);    color: var(--real); }
+  .tag.example  { background: var(--example-soft); color: var(--example); }
+  .tag.graphic  { background: var(--graphic-soft); color: var(--graphic); }
+  .tag.video    { background: var(--accent-soft);  color: var(--accent); }
+
+  .posted-box {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--mono); font-size: 10.5px;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: var(--ink-3); cursor: pointer; user-select: none;
+  }
+  .posted-box input { accent-color: var(--accent); cursor: pointer; margin: 0; }
+
+  .pbody { padding: 4px 16px 16px; }
+
+  .block { margin-top: 14px; }
+  .blabel {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    margin-bottom: 6px;
+  }
+  .blabel .rule { flex: 1; height: 1px; background: var(--line-soft); }
+
+  button.copy {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink-3);
+    cursor: pointer;
+    transition: color .13s, border-color .13s;
+  }
+  button.copy:hover { color: var(--accent); border-color: var(--accent-line); }
+  button.copy.ok { color: var(--real); border-color: var(--real); }
+
+  .cap {
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 14px;
+    color: var(--ink);
+    white-space: pre-wrap;
+    line-height: 1.6;
+  }
+  .cap.disclosed {
+    border-left: 3px solid var(--example);
+  }
+
+  .prompt {
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--ink);
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: auto;
+  }
+  .prompt .flag { color: var(--accent); }
+
+  button.idea {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background .13s;
+  }
+  button.idea:hover { background: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { button.idea:hover { color: #04121D; } }
+  :root[data-theme="dark"] button.idea:hover { color: #04121D; }
+  :root[data-theme="light"] button.idea:hover { color: #fff; }
+
+  .takebar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  button.take {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 5px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--ink-2);
+    cursor: pointer;
+    transition: color .13s, border-color .13s;
+  }
+  button.take:hover:not(:disabled) { color: var(--accent); border-color: var(--accent-line); }
+  button.take:disabled { cursor: default; }
+  .takestamp {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--ink-3);
+    letter-spacing: 0.02em;
+  }
+
+  .assetpath {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 10px 13px;
+    word-break: break-all;
+  }
+
+  .note {
+    font-size: 12.5px;
+    color: var(--ink-3);
+    margin-top: 7px;
+    font-style: italic;
+  }
+  .warn {
+    font-size: 12.5px;
+    color: var(--example);
+    margin-top: 7px;
+    display: flex; gap: 7px; align-items: flex-start;
+  }
+  .warn::before { content: "▲"; font-size: 9px; line-height: 1.5; }
+
+  .empty {
+    text-align: center;
+    color: var(--ink-3);
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 60px 0;
+  }
+
+  footer.foot {
+    margin-top: 40px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-3);
+  }
+  footer.foot code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 560px) {
+    .phead { padding: 12px 13px; }
+    .pbody { padding: 4px 13px 14px; }
+    .ptitle { flex-basis: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .pwrap { transition: none !important; }
+  }
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <div>
+      <p class="eyebrow">Veritas Builders · Montgomery County TX</p>
+      <h1>Social Post Board</h1>
+      <p class="sub">Thirty drafted posts for Facebook, Instagram, and Google Business Profile — each with its captions and a Midjourney prompt for its image. Copy, generate, schedule.</p>
+    </div>
+    <div class="counter"><b id="doneCount">0</b> / 30 posted</div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="howto">
+    <b>How to run a post:</b>
+    <ol>
+      <li>Copy the Midjourney prompt, generate, download. Prompts are built for <b>V8.2</b> at <code style="font-family:var(--mono);font-size:12px">--ar 4:5</code>.</li>
+      <li>Posts tagged <b>Scene</b> are photographic — rooms, jobsites, materials. <b>Graphic</b> means blueprints, a tool flat-lay, a contour map.</li>
+      <li>Copy the caption. <b>Facebook and Instagram share one</b> — post the same text to both. Google Business Profile has its own shorter version with a CTA button.</li>
+      <li>Schedule in Buffer or Metricool, then tick <b>Posted</b>.</li>
+    </ol>
+    <p style="margin:10px 0 0"><b>Instagram now caps hashtags at five.</b> The limit landed in December 2025 and it's enforced — go over and the post gets suppressed in Explore, hashtag browse, and Reels recommendations. Every caption here is at five or under, and each one shows its count. Watch for <code style="font-family:var(--mono);font-size:12px">/#contact</code>-style URL fragments if you edit a caption: Instagram doesn't linkify URLs, so that reads as a hashtag and burns a slot.</p>
+    <p style="margin:10px 0 0"><b>Every image on this board is generated</b>, and used the way a business uses stock photography — to illustrate a subject, not to document a job. No caption names a client or job, and the four posts showing a finished room say what we <i>build</i> rather than what we <i>built</i>. Keep that framing if you edit them: an undisclosed generated photo of a finished space, captioned as work you completed, is the one version of this that misleads a homeowner.</p>
+
+    <p style="margin:12px 0 0"><b>The machinery rule.</b> Mid-distance equipment is where these images break — a dump truck or excavator small in frame has too few pixels for Midjourney to resolve cab, boom, and track geometry, so it renders as machine-shaped mush. Everything else in the frame can be flawless and that one object still gives it away. So: a machine either <b>fills a good part of the frame</b> (enough resolution to hold together) or <b>isn't in the shot at all</b>. Never the middle. Empty graded dirt is completely believable and Midjourney renders it well — an empty pad is usually the stronger image anyway.</p>
+
+    <p style="margin:12px 0 0"><b>Don't like the idea itself?</b> Hit <b>Idea A</b> in the card header to flip to <b>Idea B</b> — a different angle on the same subject, with its own caption and its own prompt. Every post has two. Where A explains drainage, B is about your neighbour's water being your legal problem; where A lists what site development covers, B is five things to get in writing before you sign.</p>
+
+    <p style="margin:12px 0 0"><b>Like the idea but not the image?</b> Hit <b>Try another →</b> under the prompt. It swaps the light and camera clause for a different one and adds a mundane detail, so you get a genuinely different prompt rather than a reroll of the same words — 20+ distinct takes per post, and <code style="font-family:var(--mono);font-size:12px">--c 20</code> joins in once you've been through every lighting option. <b>←</b> steps back, and the copy button always copies whichever take is on screen.</p>
+
+    <p style="margin:12px 0 0"><b>Prompting documents.</b> Never ask for "blurred" or "indistinct" text — Midjourney renders a literal smear rather than the impression of small print. Three things make a form, plan, or estimate read as real: ask for <b>crisp small printed text</b> and let it be nonsense; <b>fill some fields in by hand</b>, since a used form convinces where a blank template doesn't; and <b>crop so most of the page runs out of frame</b>, because garbling scales with how much text is in shot. Then let a shallow depth of field soften the far edge optically. All the document prompts here are built that way.</p>
+
+    <p style="margin:12px 0 0"><b>If one object is the only thing wrong:</b> use Midjourney's Vary (Region) to regenerate just that part rather than rerolling the whole frame. If a whole image reads too polished or plastic, adding <code style="font-family:var(--mono);font-size:12px">--raw --s 40</code> pulls it back toward photographic — those were removed from the prompts by default, but they're the lever if you want it.</p>
+  </div>
+
+  <nav class="filters" aria-label="Filter posts">
+    <div class="fgroup" id="pillarF"></div>
+    <div class="fsep" aria-hidden="true"></div>
+    <div class="fgroup" id="platF"></div>
+    <div class="fsep" aria-hidden="true"></div>
+    <input class="search" id="search" type="search" placeholder="Search captions…" aria-label="Search captions" />
+  </nav>
+
+  <main id="list"></main>
+
+  <footer class="foot">
+    Source of truth: <code>.pipeline/social-posts.md</code> · Midjourney scene prompts for the website: <code>images/projects/NEEDED-PHOTOS.md</code><br />
+    Prompts target <b>Midjourney V8.2</b> and carry only structural flags — aspect, version, and exclusions. No style suffix, no <code>--raw</code>, no <code>--s</code>, so each renders in Midjourney's default look. Aspect is <code>--ar 4:5</code> for feed; swap to <code>--ar 9:16</code> for Stories and Reels.<br />
+    Posted ticks are saved in this browser only.
+  </footer>
+</div>
+
+<script>
+const SUFFIX_GROUND = "--ar 4:5 --v 8.2 --no text, watermark, signature, logo, brand name, face, portrait";
+
+const SUFFIX_AERIAL = "aerial view from above --ar 4:5 --v 8.2 --no text, watermark, signature, logo, brand name, people, face";
+
+const POSTS = [
+  { id:"VB-001", pillar:"educate", title:"What happens before the foundation", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"aerial",
+      extraNo:"vehicles, machinery, trucks, excavator, bulldozer, construction equipment",
+      mj:"a large flat commercial dirt pad under construction in suburban Texas seen from the air, cleared and graded earth with sweeping curved tire tracks and machine scars across the whole surface, a strip of untouched scrubby treeline along one edge, orange silt fence running the perimeter, shallow puddles standing in the low spots, a haul road entering from one corner, plain hazy sky"},
+    caps:{
+      social:"The part nobody photographs is everything that happens before the foundation: clearing, grading, and getting drainage right.\n\nGet it wrong and everything built on top of it inherits the problem. Get it right and the rest of the project stops fighting the dirt.\n\nCommercial site development across the Houston area → veritasbuilderstx.com\n\n#sitework #dirtwork #commercialconstruction #montgomerycountytx #houstoncontractor",
+      GBP:"Clearing, grading, and drainage all happen before a foundation goes in. Veritas Builders handles site development across Houston, Magnolia, Conroe, and The Woodlands."},
+    cta:"Learn more → /commercial-site-development.html" },
+
+  { id:"VB-002", pillar:"educate", title:"Grading vs. excavation", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a tracked excavator digging a deep trench, shot from close range at the trench edge so the machine fills the left half of the frame, mud caked on the tracks and scratched yellow paint visible, the bucket mid swing with clay falling from it, a spoil pile heaped alongside, wooden grade stakes with faded pink flagging in the near foreground, flat overcast light"},
+    blog:"/blog/site-grading-vs-excavation-explained.html",
+    caps:{
+      social:"\"Grading\" and \"excavation\" get used like they mean the same thing. They don't, and the difference shows up on your invoice.\n\nExcavation is removing material — digging down and hauling out. Grading is shaping what's there so water goes where you want it to go.\n\nMost sites need both. But a bid that lumps them together is a bid that hasn't actually looked at your dirt yet.\n\nFull breakdown → veritasbuilderstx.com/blog/site-grading-vs-excavation-explained",
+      GBP:"Grading vs. excavation — not the same thing, and the difference shows up on your bid. Quick breakdown from the Veritas Builders team."},
+    cta:"Learn more → blog post" },
+
+  { id:"VB-003", pillar:"local", title:"Magnolia kitchen remodels", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a remodeled kitchen in an ordinary suburban Magnolia Texas home, the wall opened between kitchen and living room, painted greige shaker cabinets, quartz counter, stainless range, light oak floor, a coffee maker and a paper towel roll on the counter, a phone charger plugged into the backsplash outlet, eye level from the dining side, flat daylight from a left window slightly blown out"},
+    blog:"/blog/kitchen-remodel-magnolia-tx-what-to-expect.html",
+    caps:{
+      social:"If you're in Magnolia and thinking about a kitchen remodel, the question we get first is almost never about cabinets. It's \"how long will my kitchen be unusable?\"\n\nFair question. The honest answer is that it depends on whether you're moving plumbing, whether you're touching walls, and how fast decisions get made — that last one is usually the real variable.\n\nWhat-to-expect walkthrough for Magnolia homeowners → veritasbuilderstx.com/blog/kitchen-remodel-magnolia-tx-what-to-expect\n\nPictured is the kind of kitchen we build. Our own finished projects go up here as they wrap.\n\n#magnoliatx #kitchenremodel #homeremodel #montgomerycountytx #houstoncontractor",
+      GBP:"Planning a kitchen remodel in Magnolia, TX? Here's what to actually expect — timeline, phases, and the decisions that drive it. Veritas Builders."},
+    cta:"Learn more" },
+
+  { id:"VB-004", pillar:"brand", title:"Who we are", plats:["FB","IG"],
+    asset:{type:"graphic", raw:true,
+      mj:"a genuine vintage cyanotype blueprint of a residential floor plan, crisp white line work on a deep Prussian blue ground, densely detailed with dimension strings and extension lines, room labels, door swing arcs, a window and door schedule, section markers, a ruled sheet border and a bordered title block in the lower right corner, small hand lettered annotation throughout, aged and foxed paper with soft quarter fold creases, uneven exposure and slight vignetting toward the edges, worn dog eared corners and one small edge tear, photographed flat on a wooden table in soft raking window light, very slight perspective, fine paper grain --ar 4:5 --v 8.2 --no modern cad drawing, computer rendering, cgi, 3d render, blackline print, blue lines on white, white background, glossy paper, pristine condition, perfectly flat",
+      note:"Midjourney cannot spell. Small annotation reads convincingly as real drafting text at this scale, but anything large — the title block especially — will come out as gibberish under close read. Either accept it as texture, or cover the title block with a real one in Canva. Logo: logos/Veritas Builders_White logo.png"},
+    caps:{
+      social:"Veritas means truth.\n\nWe picked it because the construction business has a reputation problem, and most of it is earned. Bids that move. Timelines that slip without a phone call. Change orders that show up after the fact.\n\nWe're a general contractor in Montgomery County building the other version of this — where you know what's happening on your project because we told you.\n\nResidential remodels, additions, roofing, land clearing, and commercial site development. veritasbuilderstx.com\n\n#veritasbuilders #generalcontractor #magnoliatx #montgomerycountytx #texasbuilder"} },
+
+  { id:"VB-005", pillar:"educate", title:"Choosing a contractor", plats:["FB","GBP"],
+    asset:{type:"graphic", raw:true,
+      mj:"a vintage cyanotype blueprint of a residential floor plan, white line work on a deep Prussian blue ground, dimension lines and fine annotation concentrated around the outer edges of the sheet, an open uncluttered area across the centre, aged and foxed paper with soft fold creases, uneven exposure and slight edge vignetting, worn corners, photographed flat in soft window light, fine paper grain --ar 4:5 --v 8.2 --no large lettering, headline text, watermark, signature, people, modern cad drawing, computer rendering, cgi, 3d render, blackline print, blue lines on white, white background, glossy paper, pristine condition",
+      note:"Detail is pushed to the edges so the centre stays open. Add the three questions as text in Canva over the clear middle."},
+    blog:"/blog/how-to-choose-a-contractor-in-houston.html",
+    caps:{
+      social:"Three questions worth asking any contractor before you sign:\n\n1. Who is actually on my site every day — your crew or a sub you met last week?\n2. What happens to my price if you open a wall and find something?\n3. Can I talk to someone whose job it is to answer the phone?\n\nNone of these are gotchas. A good contractor has clean answers ready. The answers you get will tell you more than the number on the bid.\n\nFull guide → veritasbuilderstx.com/blog/how-to-choose-a-contractor-in-houston",
+      GBP:"Three questions to ask any Houston contractor before you sign. A good one has clean answers ready."},
+    cta:"Learn more" },
+
+  { id:"VB-006", pillar:"educate", title:"The line between cleared and not", plats:["FB","IG"],
+    asset:{type:"example", cam:"ground",
+      extraNo:"vehicles, machinery, trucks, excavator, bulldozer, construction equipment",
+      mj:"a Texas acreage lot mid clearing with a clean straight boundary running through it, dense yaupon and cedar underbrush standing on one side and open freshly mulched ground with mature oaks left standing on the other, shredded wood mulch covering the cleared ground, fine dust hanging in the air over the line, flat late afternoon light",
+      note:"Single image — not a before/after pair. Do not caption or present this as a progression."},
+    caps:{
+      social:"Site work looks like nothing is happening right up until it very obviously is.\n\nThe line in a photo like this is a day or two of machine time. What takes the actual planning is deciding where that line goes — which trees stay, where the drive comes in, and how water is going to move across the finished ground.\n\n#landclearing #forestrymulching #sitework #texasland #montgomerycountytx"} },
+
+  { id:"VB-007", pillar:"educate", title:"Grade stakes", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a close view of wooden grade stakes with faded pink survey flagging tied to them standing in compacted red-brown Texas dirt, hand written elevation marks on the wood, a string line running taut between two of them, dirt clods and tire ruts around the base, shallow depth of field, flat overcast light, shot low near the ground"},
+    caps:{
+      social:"Those little stakes with the pink ribbon are the whole job.\n\nEvery one of them is a surveyed elevation. The grader works to them, the inspector checks against them, and the drainage plan lives or dies on whether the finished dirt actually matches what's written on the stake.\n\nIt's the least photogenic part of site work and the part we're most careful about. Dirt that's off by a couple inches doesn't look wrong. It just floods three years later.\n\nVeritas Builders · site work across Greater Houston\n\n#sitework #grading #surveying #dirtwork #houstoncontractor",
+      GBP:"Grade stakes are the least photogenic part of site work and the part we're most careful about. Veritas Builders handles grading and drainage across Houston, Magnolia, and Conroe."},
+    cta:"Learn more → /site-work-grading.html" },
+
+  { id:"VB-008", pillar:"educate", title:"Reading a pad from the air", plats:["FB","IG"],
+    asset:{type:"example", cam:"aerial",
+      extraNo:"vehicles, machinery, trucks, excavator, bulldozer, construction equipment",
+      mj:"a wide aerial view of a large flat compacted commercial building pad in Texas, crisply graded edges and engineered side slopes casting soft shadows, haul roads leading in from one corner, a stormwater swale cut along one side, surrounding scrubby treeline and a distant suburban rooftop line for scale, plain hazy sky"},
+    caps:{
+      social:"You can't really read a building pad from the ground. From the air the grading reads instantly — where it falls, where it holds water, whether the slopes are cut clean.\n\nThat's why flying a site is worth the ten minutes. The building goes up in months. The ground it sits on is the part nobody counts.\n\n#sitework #commercialconstruction #dirtwork #texasconstruction #houstoncontractor"} },
+
+  { id:"VB-009", pillar:"educate", title:"Silt fence / erosion control", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a run of orange silt fence staked along the edge of a bare graded construction site in Texas, the fabric sagging slightly between stakes, silt built up against the uphill side, weeds growing at the base outside the fence, muddy tire tracks leading away into the site, flat overcast light, shot at a low angle looking down the fence line"},
+    caps:{
+      social:"The orange fence around a job site isn't decoration and it isn't for keeping people out.\n\nIt's silt fence. It keeps the dirt on the property instead of in the storm drain, the neighbor's yard, or the creek downstream. Skip it and you're looking at a stop-work order and a fine from the city.\n\nBoring? Completely. Also one of the first things an inspector looks for.",
+      GBP:"That orange fence is silt fence — erosion control that keeps site dirt out of the storm drain. First thing an inspector checks. Veritas Builders, Montgomery County TX."},
+    cta:"Learn more → /civil-utilities.html" },
+
+  { id:"VB-010", pillar:"educate", title:"What site development includes", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a commercial site under development in Texas with several trades visible at once, a partly poured concrete parking area with control joints, formed curb and gutter, a storm inlet set in place, an open utility trench with pipe staged alongside, a plain building shell in the background, mud tracked across everything, flat daylight, low wide angle"},
+    blog:"/blog/what-commercial-site-development-includes.html",
+    caps:{
+      social:"\"Site development\" on a bid can mean almost anything, which is exactly why you should ask what's in it.\n\nOn a typical commercial job it covers clearing, demo, cut and fill, erosion control, storm drainage, water and sewer, paving, curbs, and striping — plus the surveying and testing that proves each one passed.\n\nTwo bids can both say \"site development\" and be describing very different amounts of work. Get the scope itemized before you compare numbers.\n\nFull breakdown → veritasbuilderstx.com/blog/what-commercial-site-development-includes",
+      GBP:"\"Site development\" can mean almost anything on a bid. Here's what it actually covers — and why two bids saying the same words aren't comparable."},
+    cta:"Learn more" },
+
+  { id:"VB-011", pillar:"educate", title:"Land clearing scope drivers", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a tracked skid steer with a forestry mulching head shot from close range at ground level so the machine fills most of the frame, the drum head buried in thick yaupon underbrush and throwing shredded wood, mud caked thick on the tracks, scratched and faded paint, dust and debris hanging in the air around it, mature oaks behind, flat late afternoon light"},
+    blog:"/blog/cost-of-land-clearing-in-texas-2026.html",
+    caps:{
+      social:"What actually drives a land clearing quote in Texas:\n\n— How thick the underbrush is, not how many acres\n— Whether you want the trees mulched on site or hauled off\n— Stumps: ground, pulled, or left\n— How wet the ground is when we get there\n— Whether there's anything worth saving\n\nAcreage is the number everybody leads with and it's the least useful one. A clean pasture acre and an acre of tangled yaupon are not the same job.\n\nMore → veritasbuilderstx.com/blog/cost-of-land-clearing-in-texas-2026\n\n#landclearing #forestrymulching #texasland #acreage #montgomerycountytx",
+      GBP:"What drives a land clearing quote — brush density, mulch vs. haul off, stump handling, ground conditions. Acreage alone tells you very little."},
+    cta:"Learn more" },
+
+  { id:"VB-012", pillar:"educate", title:"Civil site work sequence", plats:["FB"],
+    asset:{type:"example", cam:"ground",
+      mj:"two workers standing at the edge of an open utility trench on a Texas commercial site seen from directly above so only the tops of their scuffed hard hats and their shoulders are visible, a steel trench box down in the hole, green PVC pipe on gravel bedding, a spoil pile of wet clay alongside, the muddy tracks of an excavator cropped by the frame edge, orange safety fence, flat daylight"},
+    blog:"/blog/civil-site-work-checklist-commercial-projects.html",
+    caps:{
+      social:"If you're a developer or a GC taking on a commercial site in Texas, the sequence matters more than any single item:\n\n1. Survey and geotech before anything moves\n2. SWPPP and erosion control in the ground\n3. Clear, then rough grade\n4. Wet utilities before paving — always\n5. Subgrade proofed and tested\n6. Paving, curbs, inlets\n7. Final grade and stabilize\n\nThe expensive mistakes are almost always sequence mistakes. Paving before the utilities are in means cutting the pavement back open.\n\nFull checklist → veritasbuilderstx.com/blog/civil-site-work-checklist-commercial-projects"} },
+
+  { id:"VB-013", pillar:"educate", title:"Drainage", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"water pooled in a low spot on a bare graded Texas construction site after rain, muddy standing water reflecting a flat gray sky, deep tire ruts running through it, a shallow swale cut off to one side directing runoff away, silt fence in the background, overcast humid light"},
+    caps:{
+      social:"Nobody has ever called us excited about drainage.\n\nThey call about a kitchen, or a shop, or a new pad for a building. Drainage is the thing they find out about — usually when water shows up somewhere it shouldn't.\n\nWater moves according to elevation whether or not anyone planned for it. On flat Texas clay it doesn't take much of a mistake. An inch of fall in the wrong direction over fifty feet is enough.\n\nGet it right during dirt work and it's part of the job. Get it wrong and it's a repair on top of finished construction.\n\n#drainage #sitework #grading #texasclay #houstoncontractor",
+      GBP:"On flat Texas clay, an inch of fall in the wrong direction is enough to cause a problem. Drainage is cheap during dirt work and expensive after."},
+    cta:"Learn more → /site-work-grading.html" },
+
+  { id:"VB-014", pillar:"educate", title:"Cut and fill", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a bulldozer pushing a windrow of red-brown clay, shot from the side at close range so the machine and its blade fill most of the frame, soil curling up over the blade edge, mud packed into the tracks, scratched paint and a dusty cab, a cut bank behind it and wooden grade stakes with pink flagging in the foreground, dust trailing low, flat overcast bright daylight"},
+    blog:"/blog/site-grading-vs-excavation-explained.html",
+    caps:{
+      social:"Cut and fill, explained without the jargon:\n\nCut is dirt you take off the high spots. Fill is dirt you put in the low spots. A site that balances — where the cut roughly equals the fill — means nothing has to be hauled in or hauled out.\n\nA site that doesn't balance means trucks. Trucks are the line item that moves a dirt budget.\n\nWhen someone walks your property and starts talking about whether it balances, that's not small talk. That's them pricing your job.\n\nMore → veritasbuilderstx.com/blog/site-grading-vs-excavation-explained",
+      GBP:"Cut and fill explained plainly — and why whether your site \"balances\" is the thing that moves a dirt budget. Veritas Builders, Magnolia TX."},
+    cta:"Learn more" },
+
+  { id:"VB-015", pillar:"educate", title:"Roof warning signs", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"close up of hail bruised charcoal asphalt architectural shingles on an ordinary Texas suburban roof, dark circular impact marks where granules have been knocked away, loose granules collected in the valley, one slightly lifted shingle edge, weathered and sun faded, flat overcast light, shot from a ladder at close range"},
+    blog:"/blog/signs-you-need-a-new-roof-in-texas.html",
+    caps:{
+      social:"Texas roofs don't usually fail dramatically. They fail quietly:\n\n— Granules collecting in the gutters\n— Shingles that look bruised or dimpled after a hail event\n— Nail heads backing out\n— Any daylight in the attic\n— Staining on the ceiling that shows up only after a hard rain\n\nAfter a hail storm the damage often isn't visible from the ground at all. If your neighbors are getting roofs replaced, that's your cue to have yours looked at.\n\nMore → veritasbuilderstx.com/blog/signs-you-need-a-new-roof-in-texas\n\n#roofing #haildamage #texasroof #stormdamage #montgomerycountytx",
+      GBP:"Texas roofs fail quietly — granules in the gutter, bruised shingles, daylight in the attic. Signs worth checking after hail season."},
+    cta:"Learn more" },
+
+  { id:"VB-016", pillar:"educate", title:"Whole-home renovation reality", plats:["FB","IG"],
+    asset:{type:"example", cam:"ground",
+      mj:"the interior of an ordinary suburban Texas house mid renovation, drywall stripped back to studs on one wall, exposed old wiring beside new romex, a doorway opening framed with a new header, dusty concrete slab underfoot, a shop vac and a coiled extension cord on the floor, plastic sheeting taped over a doorway, mixed work light and daylight, no drama"},
+    blog:"/blog/what-to-expect-whole-home-renovation.html",
+    caps:{
+      social:"The hardest part of a whole-home renovation isn't any single trade. It's that demo always finds something.\n\nOld wiring that isn't to code. A wall that turns out to be carrying load. Plumbing that was never quite right. On a house of any age, assume demo uncovers at least one thing nobody could have priced in advance.\n\nA contractor who tells you otherwise is either new or not being straight with you. What you want isn't a promise that nothing will come up — it's a clear process for what happens when it does.\n\nMore → veritasbuilderstx.com/blog/what-to-expect-whole-home-renovation\n\n#renovation #wholehomerenovation #homerenovation #houstoncontractor #montgomerycountytx"} },
+
+  { id:"VB-017", pillar:"educate", title:"Change orders", plats:["FB","GBP"],
+    asset:{type:"graphic", raw:true,
+      mj:"a vintage cyanotype blueprint of a residential floor plan, white line work on a deep Prussian blue ground, dense dimension strings and small annotation along the top and bottom thirds of the sheet, a wide open band running across the middle, aged and foxed paper with soft quarter fold creases, uneven exposure, worn dog eared corners, photographed flat on a table in soft window light, fine paper grain --ar 4:5 --v 8.2 --no large lettering, headline text, watermark, signature, people, modern cad drawing, computer rendering, cgi, 3d render, blackline print, blue lines on white, white background, glossy paper, pristine condition",
+      note:"Annotation sits top and bottom so the middle band stays clear. Set the headline in Canva over it."},
+    caps:{
+      social:"A change order isn't a red flag. A surprise change order is.\n\nHere's the difference. A good one comes before the work happens, in writing, with the cost and the schedule impact spelled out, and you sign it. A bad one shows up on an invoice after the fact.\n\nAsk any contractor you're considering: what's your change order process, and when do I find out? The answer tells you most of what you need to know about how the whole project will go.",
+      GBP:"A change order isn't a red flag — a surprise one is. Ask any contractor when you'll find out and whether it comes in writing first. Veritas Builders."},
+    cta:"Learn more → /#contact" },
+
+  { id:"VB-018", pillar:"educate", title:"Reading a bid", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a printed line item construction estimate lying on a scratched wooden table, small crisp printed rows of item descriptions with dollar figures running down a right hand column and a subtotal ruled off near the bottom, the top of the page running out of the frame, a ballpoint pen resting at an angle across it, a coffee ring stain at one corner, a folded tape measure beside it, shallow depth of field with the far edge softening, flat ordinary indoor light from above"},
+    blog:"/blog/how-to-choose-a-contractor-in-houston.html",
+    caps:{
+      social:"The lowest bid is usually the one missing something.\n\nNot always dishonestly. Sometimes a contractor genuinely didn't account for the demo, or the permit, or the fact that the slab isn't level. But that work doesn't disappear because it wasn't on the bid — it shows up later as a change order, and by then you've already started.\n\nLine-item bids are comparable. Lump-sum bids aren't. If you're comparing two numbers and one is meaningfully lower, the useful question isn't \"why are you cheaper\" — it's \"what's in yours that isn't in theirs.\"\n\nMore → veritasbuilderstx.com/blog/how-to-choose-a-contractor-in-houston\n\n#contractor #renovation #homeowner #houstoncontractor #montgomerycountytx",
+      GBP:"The lowest bid is usually the one missing something. Line-item bids are comparable — lump sum bids aren't. Veritas Builders."},
+    cta:"Learn more" },
+
+  { id:"VB-019", pillar:"local", title:"The Woodlands bathroom remodels", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a converted walk-in shower in a normal suburban bathroom where a tub used to be, frameless clear glass, white subway tile to the ceiling, a tiled niche holding an ordinary bottle of shampoo, matte black fixtures, a linear drain, a small bench, a bath mat slightly askew on the floor, a towel on a hook, water spots on the glass, compact room, flat ordinary bathroom lighting"},
+    blog:"/blog/houston-bathroom-remodel-cost-2026.html",
+    caps:{
+      social:"The most common bathroom project we get asked about in The Woodlands is a tub-to-shower conversion. Usually it's a guest bath nobody uses the tub in, or a primary bath where stepping over a tub wall has stopped being easy.\n\nIt's a well-defined scope — demo, waterproofing, tile, glass, and usually a plumbing adjustment for the drain. Predictable, as remodels go.\n\nServing The Woodlands, Magnolia, Spring, and Conroe.\n\nThat's the scope pictured above. We post our own finished bathrooms as they complete.\n\n#thewoodlandstx #bathroomremodel #tubtoshower #montgomerycountytx #houstonremodel",
+      GBP:"Tub-to-shower conversions are the most requested bath remodel in The Woodlands. Veritas Builders serves The Woodlands, Magnolia, Spring, and Conroe."},
+    cta:"Learn more → /bathroom-remodel.html" },
+
+  { id:"VB-020", pillar:"local", title:"Conroe home additions", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a newly finished primary bedroom addition on an ordinary Texas home, vaulted ceiling with painted beams, two windows facing a plain green backyard, oak floors, neutral walls, a doorway into the bathroom, mostly empty — a bed, two nightstands, a lamp, a stray cardboard moving box in the corner, a roll of painter's tape on the floor, flat overcast daylight through the windows"},
+    blog:"/blog/houston-home-addition-cost-2026.html",
+    caps:{
+      social:"Adding on in Conroe usually comes down to one question: out, or up?\n\nOut is simpler. New foundation, tie into the existing roofline, done. It costs you yard, and on some lots the setbacks won't allow it.\n\nUp is harder. The existing foundation and framing have to carry the load, which means an engineer looks at it before anything gets designed. More expensive, but you keep your lot.\n\nWhich one is right isn't a preference thing — it's usually decided by your lot and your slab.\n\nPictured is the kind of primary-suite addition we build. Our own go up here as they finish.\n\nMore → veritasbuilderstx.com/blog/houston-home-addition-cost-2026",
+      GBP:"Adding on in Conroe: out is simpler, up keeps your lot but needs an engineer. Your slab and setbacks usually decide it. Veritas Builders."},
+    cta:"Learn more → /home-additions.html" },
+
+  { id:"VB-021", pillar:"local", title:"Magnolia — we're local", plats:["FB","IG","GBP"],
+    asset:{type:"graphic", raw:true,
+      mj:"a plain matte topographic contour map texture of flat east Texas terrain, fine navy contour lines on a warm off-white ground, subtle paper grain, flat overhead view, a large clear area in the center --ar 4:5 --v 8.2 --no people, text, watermark, signature, letters, labels, roads",
+      note:"Drop the Veritas Builders long logo and the service-area list over the clear center in Canva. Logo: logos/Veritas Builders_Black Logo Long.png"},
+    caps:{
+      social:"We're based in Magnolia.\n\nNot \"serving Magnolia\" from an office in Houston — actually here. Which means when something needs looking at, it's a short drive, not a scheduling problem.\n\nWe work across Montgomery County and the north and northwest Houston suburbs: Magnolia, The Woodlands, Conroe, Tomball, Spring, Cypress, and out toward Katy.\n\nResidential remodels and additions, roofing, land clearing, site work, and commercial site development.\n\nveritasbuilderstx.com\n\n#magnoliatx #montgomerycountytx #thewoodlands #conroetx #houstoncontractor",
+      GBP:"Veritas Builders is headquartered in Magnolia, TX — serving Montgomery County and the north/northwest Houston suburbs including The Woodlands, Conroe, Tomball, Spring, and Cypress."},
+    cta:"Learn more" },
+
+  { id:"VB-022", pillar:"local", title:"Tomball & Cypress land clearing", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a Texas acreage lot after clearing, open ground covered in fresh wood mulch with mature oaks deliberately left standing, a ragged line of untouched yaupon and cedar at the far property edge, a two track drive coming in from the road, plain overcast sky, flat light, shot from ground level looking across the lot"},
+    caps:{
+      social:"Bought acreage out toward Tomball or Cypress and can't picture the house on it yet?\n\nThat's normal. Raw Texas land reads as a wall of yaupon and cedar until somebody opens it up. Most people are genuinely surprised by their own property once the underbrush is gone — the good trees were in there the whole time.\n\nWe mulch on site where it makes sense, which puts the material back into the ground instead of onto a truck.\n\nLand clearing and site prep across Montgomery and Harris County.\n\n#tomballtx #cypresstx #landclearing #texasland #acreage",
+      GBP:"Land clearing and site prep in Tomball, Cypress, and Magnolia. We mulch on site where it makes sense. Veritas Builders."},
+    cta:"Call now" },
+
+  { id:"VB-023", pillar:"local", title:"Spring & Klein kitchen work", plats:["FB","IG"],
+    asset:{type:"example", cam:"ground",
+      mj:"a remodeled kitchen in an ordinary suburban Texas home, painted greige shaker cabinets to the ceiling, quartz counter with light veining, stainless range and microwave, light oak laminate floor, a paper towel roll and coffee maker on the counter, a dish towel over the oven handle, a phone charger cable plugged into the backsplash outlet, eye level from the dining side, flat daylight from a left window slightly blown out"},
+    blog:"/blog/houston-kitchen-remodel-cost-2026.html",
+    caps:{
+      social:"A lot of the homes around Spring and Klein were built in a stretch when kitchens were closed off from everything else. The single most common request we get in those neighborhoods is opening the wall between the kitchen and the living room.\n\nSometimes that wall is doing nothing and it's a straightforward job. Sometimes it's carrying the roof, and then you're in beam-and-header territory — still very doable, just a different scope and a different timeline.\n\nWorth knowing which one you have before you fall in love with the idea.\n\nPictured is the kind of open-layout kitchen we build — we post our own as they complete.\n\n#springtx #kleintx #kitchenremodel #openconcept #houstonremodel"} },
+
+  { id:"VB-024", pillar:"local", title:"Katy & west Houston commercial", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a commercial parking lot under construction in Texas, freshly poured concrete sections with control joints on one side, compacted tan subgrade on the other, formed curb and gutter, storm inlets set in place, a plain building shell in the background, mud tracked across the pavement, a cooler and water bottles left on the curb, flat daylight, low angle"},
+    blog:"/blog/commercial-site-development-process-overview.html",
+    caps:{
+      social:"Commercial work doesn't stop at the county line.\n\nWe run site development across the Houston metro — Katy, west Houston, and out through Montgomery County. Clearing, grading, drainage, utilities, and paving for pads, parking, and light commercial.\n\nIf you're a developer or GC who needs a dirt contractor who returns calls and hits grade, that's the pitch. Nothing fancier than that.\n\nveritasbuilderstx.com/commercial-site-development",
+      GBP:"Commercial site development across Katy, west Houston, and Montgomery County — clearing, grading, drainage, utilities, and paving. Veritas Builders."},
+    cta:"Learn more" },
+
+  { id:"VB-025", pillar:"brand", title:"Why \"Veritas\"", plats:["FB","IG"],
+    asset:{type:"graphic", cam:"ground",
+      mj:"a carpenter's torpedo level resting on a fresh cut framing lumber top plate, the bubble sitting dead centered between the two lines, sawdust scattered across the wood grain, a carpenter pencil and a framing square just out of focus behind it, close macro, shallow depth of field, flat window light",
+      note:"The level bubble is the metaphor — keep it centered and in focus."},
+    caps:{
+      social:"Veritas means truth. We picked it on purpose, and it's a slightly annoying name to live up to.\n\nIt means telling you the bid is going to be higher than the other guy's and why. It means calling when the schedule slips instead of hoping you don't notice. It means saying \"I don't know yet\" when we don't.\n\nNone of that is remarkable. It's just rarer in this business than it should be.\n\nveritasbuilderstx.com\n\n#veritasbuilders #generalcontractor #magnoliatx #houstoncontractor #texasbuilder"} },
+
+  { id:"VB-026", pillar:"brand", title:"New company, not new to the work", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"the open tailgate of an ordinary work pickup truck in a gravel lot at the start of a day, a rolled set of plans, a scuffed hard hat, a battered cooler and a coiled tape measure laid out on the tailgate, dust on the paint, a plain Texas treeline and flat early morning overcast light behind, shot from directly behind the truck"},
+    caps:{
+      social:"Veritas Builders is a new company. We're upfront about that, because you're going to figure it out anyway.\n\nWhat's not new is the work. Site development, dirt, utilities, remodels, and roofing — done by people who have been doing it in this market for a while under other names.\n\nWhat a new company can offer you is attention. We don't have fifty jobs running. Yours gets looked at by someone whose name is on the door.\n\nThat won't be true forever. It's true right now.",
+      GBP:"Veritas Builders is a new company — and your project gets attention from someone whose name is on the door. Montgomery County, TX."},
+    cta:"Call now" },
+
+  { id:"VB-027", pillar:"brand", title:"One point of contact", plats:["FB","IG","GBP"],
+    asset:{type:"graphic", raw:true,
+      mj:"flat lay of contractor tools on weathered wood, a tape measure, a torpedo level, a carpenter pencil and folded plans, muted desaturated palette, top down, natural window light, generous empty space in the upper third --ar 4:5 --v 8.2 --no people, text, watermark, signature, logos"},
+    caps:{
+      social:"The most common complaint we hear about previous contractors isn't price. It's not being able to reach anybody.\n\nWork stops for three days and nobody calls. You leave a message and get a text back a week later. You end up coordinating your own subs because nobody else is.\n\nOne project lead. One number. If something changes, you hear it from us first.\n\nThat shouldn't be a selling point. It is.\n\n#contractor #generalcontractor #houstoncontractor #montgomerycountytx #magnoliatx",
+      GBP:"One project lead, one number. If something changes on your project, you hear it from us first. Veritas Builders, Magnolia TX."},
+    cta:"Call now" },
+
+  { id:"VB-028", pillar:"cta", title:"Free site walk", plats:["FB","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"a person seen from behind in a faded work shirt and jeans standing in the middle of an empty grassy Texas lot looking out across it, a rolled set of plans tucked under one arm, an ordinary suburban treeline in the distance, knee high grass, flat overcast light, shot from well behind them at a distance so no face is visible"},
+    caps:{
+      social:"If you've got a project you're thinking about and you're not sure whether it's realistic — that's worth a conversation before it's worth a bid.\n\nWe'll walk the property, look at what you're working with, and tell you straight whether what you want is doable, what it's going to involve, and what would make it easier. No charge for the walk.\n\nSometimes the answer is \"not the way you're describing it.\" Better to hear that on a Saturday than three weeks into a job.\n\nveritasbuilderstx.com/#contact",
+      GBP:"Thinking about a project and not sure it's realistic? We'll walk the property and tell you straight what's involved. No charge for the walk. Veritas Builders."},
+    cta:"Call now" },
+
+  { id:"VB-029", pillar:"cta", title:"Planning ahead for fall builds", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      extraNo:"vehicles, machinery, trucks, excavator, bulldozer, construction equipment",
+      mj:"a bare compacted dirt pad on a Texas lot under a heavy gray pre-rain sky, dry cracked clay surface cut with deep tire ruts, a few shallow puddles already forming in the low spots, orange silt fence along one edge, a scrubby treeline behind, flat diffuse storm light"},
+    timing:"Run late summer — fall is the dry building window in Texas.",
+    caps:{
+      social:"If you want dirt work done before the fall rains, now is when that conversation starts.\n\nTexas ground doesn't cooperate year round. Wet clay can't be compacted, and a pad that gets built on saturated ground is a problem you'll be dealing with later. The dry window is when this work wants to happen.\n\nScheduling a site walk now doesn't commit you to anything. It just means you're in the queue instead of waiting behind everyone who called after the first big rain.\n\nveritasbuilderstx.com\n\n#sitework #dirtwork #grading #texasweather #houstoncontractor",
+      GBP:"Planning dirt work before the fall rains? Wet clay won't compact — the dry window is when this work wants to happen. Book a site walk."},
+    cta:"Call now" },
+
+  { id:"VB-030", pillar:"cta", title:"Storm season roof checks", plats:["FB","IG","GBP"],
+    asset:{type:"example", cam:"ground",
+      mj:"an ordinary suburban Texas house seen from the front yard with a weathered charcoal shingle roof, several shingles visibly worn and a few lifted at the edges, a plain hazy humid sky, an ordinary lawn and driveway, a garden hose coiled by the porch, flat midday light, shot at a slight angle from the sidewalk"},
+    timing:"Gulf hurricane season runs June–November. Run inside that window.",
+    blog:"/blog/signs-you-need-a-new-roof-in-texas.html",
+    caps:{
+      social:"We're in the middle of storm season, which is the right time to have a roof looked at — not after something comes through.\n\nTwo reasons. First, damage from earlier hail is often already there and invisible from the ground. Second, after a named storm every roofer in three counties is booked, and the out-of-state trucks show up in the neighborhood the same week.\n\nA roof check now costs you an hour. Ask us or ask anyone — just don't wait for the storm to be the reason.\n\nveritasbuilderstx.com/roofing\n\n#roofing #haildamage #stormdamage #hurricaneseason #montgomerycountytx",
+      GBP:"Storm season is the right time for a roof check — not after. Hail damage is often already present and invisible from the ground."},
+    cta:"Call now" }
+];
+
+const PILLARS = ["educate","local","brand","cta"];
+const PLATS = ["FB","IG","GBP"];
+const ASSET_LABEL = { example:"Scene", graphic:"Graphic" };
+
+let fPillar = null, fPlat = null, fText = "";
+const done = (() => {
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem("vb_done") || "{}"); } catch (e) { raw = {}; }
+  // earlier versions stored `true`; normalise to { date } so the stamp still renders
+  Object.keys(raw).forEach(k => {
+    if (raw[k] === true) raw[k] = { date: null };
+  });
+  return raw;
+})();
+
+function fmtDate(iso){
+  if (!iso) return "—";
+  const d = new Date(iso);
+  if (isNaN(d)) return "—";
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+}
+
+/* ---------- second angle per post ----------
+   Same subject and pillar, a different idea about it. Toggled per card. */
+const ALTS = {
+ "VB-001":{ title:"You're paying for it to stay put", cam:"ground", look:"flat overcast light",
+  mj:"a close ground level view of freshly compacted subgrade on a Texas construction site, the tight rolled surface marked with the overlapping pattern of a roller drum, a shallow proof roll rut where a loaded truck has passed, water sheeting off toward a cut swale at one side, clods of red brown clay at the frame edge, flat overcast light",
+  caps:{social:"You're not really paying for dirt. Dirt is everywhere and it's cheap.\n\nYou're paying for it to stay exactly where we put it — compacted to a density somebody tested, sloped to a fall somebody surveyed, and holding both after a wet spring.\n\nThat's the whole job. It's also why two dirt bids on the same lot can be so far apart: one of them is moving soil, the other is guaranteeing it stays put.\n\n#sitework #dirtwork #grading #montgomerycountytx #houstoncontractor",
+   GBP:"You're not paying for dirt — you're paying for it to stay where we put it, compacted and sloped to survey. That's the difference between two dirt bids on the same lot."},
+  cta:"Learn more → /site-work-grading.html" },
+
+ "VB-002":{ title:"When a bid says \"site work\" as one line", cam:"ground", look:"flat overcast light",
+  mj:"a wooden grade rod standing upright in red brown Texas clay against a freshly cut slope, a taut string line running across the frame at a fixed elevation, the cut face of the slope showing clean blade marks, scattered clods and a boot print in the foreground, flat overcast light",
+  caps:{social:"If a bid hands you \"site work\" as a single line item, ask for it broken out.\n\nClearing, cut and fill, erosion control, drainage, and haul-off are five different scopes with five different risks. Bundled together they're impossible to compare against anyone else's number — and impossible to argue with later when something gets added.\n\nA contractor who's actually walked your property can itemise it. One who hasn't, can't.",
+   GBP:"If a bid gives you \"site work\" as one line, ask for it broken out. Clearing, cut and fill, drainage, and haul-off are separate scopes with separate risks."},
+  cta:"Learn more → blog post" },
+
+ "VB-003":{ title:"Pick your tile before demo", cam:"ground", look:"flat daylight from a window slightly blown out",
+  mj:"a suburban Texas kitchen mid demolition, upper cabinets removed leaving ghost outlines on the wall, exposed subfloor and capped plumbing stubs, a stack of tile and countertop samples propped on a sheet of plywood across two sawhorses, dust sheeting taped over a doorway, flat daylight from a window slightly blown out",
+  caps:{social:"The thing that stretches a kitchen remodel isn't usually the work. It's waiting on a decision.\n\nTile, cabinet colour, hardware, counters — every one of those has a lead time, and the clock on it doesn't start until you pick. A crew standing around waiting for a tile choice costs you the same as a crew tiling.\n\nDecide before demo starts, not during. It's the single biggest thing you control on your own timeline.\n\n#magnoliatx #kitchenremodel #homeremodel #montgomerycountytx #houstoncontractor",
+   GBP:"The thing that stretches a kitchen remodel is usually a pending decision, not the work. Pick tile and finishes before demo starts — lead times don't begin until you choose."},
+  cta:"Learn more" },
+
+ "VB-004":{ look:"photographed at a slight angle with a soft shadow across the corner", title:"What our name has to do with your bid", raw:true, kind:"paper",
+  mj:"a close crop on the lower corner of an aged cyanotype blueprint, white line work on deep Prussian blue, a ruled border and the edge of a title block, small hand lettered annotation, foxed paper with a soft fold crease running through, one worn corner, photographed at a slight angle with a soft shadow across the corner --ar 4:5 --v 8.2 --no modern cad drawing, computer rendering, cgi, 3d render, blackline print, blue lines on white, white background, glossy paper, pristine condition",
+  caps:{social:"Veritas means truth. Here's what that's supposed to cash out to.\n\nThe bid you get from us is the number we think it'll actually cost — not a low one we plan to grow later. If we're higher than someone else, we'll tell you which line is different and why.\n\nYou're allowed to pick the cheaper bid. We'd just rather you do it knowing what's in each one.\n\n#veritasbuilders #generalcontractor #magnoliatx #montgomerycountytx #texasbuilder"} },
+
+ "VB-005":{ look:"flat overcast daylight", title:"Three answers you're listening for", raw:true, kind:"paper",
+  mj:"a close angled view of a printed checklist on a metal clipboard resting on the open tailgate of a work truck, small crisp printed line items down the page with several check boxes ticked in blue ballpoint and a short handwritten note in the margin, the bottom third of the page running out of the frame, a ballpoint pen clipped to the board, a folded tape measure and truck keys beside it, dust on the tailgate paint, shallow depth of field, flat overcast daylight --ar 4:5 --v 8.2",
+  caps:{social:"When you ask a contractor a hard question, the answer matters less than how fast it comes.\n\n\"What happens if you open the wall and find something?\" — a good contractor has answered this a hundred times and says so plainly. A bad one improvises.\n\n\"Who's on site daily?\" — a name, or a shrug.\n\n\"What's your change order process?\" — a described process, or \"we'll work it out.\"\n\nYou're not testing knowledge. You're testing whether they've done this enough to have a system.",
+   GBP:"When you ask a contractor a hard question, how fast the answer comes matters more than the answer. A system sounds different from improvisation."},
+  cta:"Learn more" },
+
+ "VB-006":{ title:"What we leave standing is the decision", cam:"ground", look:"low late afternoon sun raking across the ground casting long shadows",
+  mj:"a mature live oak left standing alone on a freshly cleared Texas lot, bright orange survey ribbon tied around its trunk at chest height, shredded wood mulch covering the ground around its base, cleared open ground stretching behind it, a ragged brush line at the far property edge, low late afternoon sun raking across the ground casting long shadows",
+  caps:{social:"Clearing a lot is mostly a subtraction problem. The interesting decision is what stays.\n\nA mature live oak is decades you can't buy back, and it changes where the house wants to sit. Sometimes it's worth moving the pad twenty feet to keep one.\n\nWe walk it and tag before anything starts. Orange ribbon means it stays.\n\n#landclearing #forestrymulching #texasland #acreage #montgomerycountytx"} },
+
+ "VB-007":{ title:"What the numbers on the stake mean", cam:"ground", look:"soft directional daylight", kind:"detail",
+  mj:"an extreme close up of a single wooden survey stake driven into red brown clay, hand written elevation figures and a cut or fill note marked on the flat face in permanent marker, faded pink flagging tape knotted near the top and hanging limp, the background falling completely out of focus, shallow depth of field, soft directional daylight",
+  caps:{social:"That scribble on the side of a grade stake is instructions.\n\nOne number is the existing elevation. The other is where the finished dirt is supposed to end up. The letter in front tells the operator whether he's cutting down to it or filling up to it, and by how much.\n\nA grader who can read stakes doesn't need anyone standing over him. That's the whole point of the system.\n\n#sitework #grading #surveying #dirtwork #houstoncontractor",
+   GBP:"The marks on a grade stake are instructions — existing elevation, finished elevation, and whether to cut or fill to get there."},
+  cta:"Learn more → /site-work-grading.html" },
+
+ "VB-008":{ look:"plain hazy sky", title:"How we know it's actually flat", cam:"aerial",
+  mj:"a wide aerial view of a large compacted commercial building pad in Texas, the surface covered edge to edge in the fine overlapping arc pattern left by a roller drum, subtle sheen differences showing where moisture content varies, crisp graded side slopes and a swale running along one edge, surrounding scrubby treeline, plain hazy sky",
+  caps:{social:"\"Flat\" isn't the standard. Compacted to a tested density is the standard.\n\nA pad can look perfect and still be soft in places you can't see. That's why the roller runs a pattern, and why a lab tech pulls density tests across a grid before anyone signs off.\n\nThe pattern in this photo is the visible part. The test results are the part that actually matters.\n\n#sitework #commercialconstruction #dirtwork #texasconstruction #houstoncontractor"} },
+
+ "VB-009":{ title:"The fine isn't the worst part", cam:"ground", look:"raking light picking up the texture", kind:"detail",
+  mj:"a close view of orange silt fence fabric stretched between wooden stakes, a thick wedge of pale silt built up against the uphill side and a clear high water stain line across the fabric, grass growing through at the base, wet clay and small debris caught in the weave, raking light picking up the texture",
+  caps:{social:"Everyone talks about the stop-work order. The part that actually costs you is downstream.\n\nSilt that leaves your site ends up in somebody's yard, somebody's pond, or the storm system. Those are neighbours and, on a commercial job, the people who'll be complaining to the city about your project for the next eighteen months.\n\nErosion control is cheap. Being the site everyone on the road is annoyed at is not.",
+   GBP:"The stop-work order isn't the worst part of failed erosion control — the silt ends up in a neighbour's yard or the storm system, and that follows a project."},
+  cta:"Learn more → /civil-utilities.html" },
+
+ "VB-010":{ title:"Five questions before you sign a site package", cam:"ground", look:"flat grey light under a pre-rain sky",
+  mj:"a thick roll of civil site plans lying open on the tailgate of a work truck, fine printed linework across the top sheet with small dimension callouts and a north arrow and scale bar near one corner, the sheets weighted with a heavy shackle, a hard hat resting beside them, the far edge of the sheet curling and falling out of focus, a bare graded lot and a heavy grey sky behind, shallow depth of field, flat grey light under a pre-rain sky",
+  caps:{social:"Before you sign a site development package, get these five in writing:\n\n1. Who pays if the geotech report finds unsuitable soil\n2. Whether haul-off is included or by the load\n3. Who's responsible for the SWPPP and inspections\n4. What happens to the schedule after rain days\n5. Whether utilities are to the building or to the property line\n\nEvery one of those has been an argument on somebody's job. None of them are hard to answer up front.",
+   GBP:"Five things to get in writing before signing a site development package — unsuitable soil, haul-off, SWPPP responsibility, rain days, and where utilities stop."},
+  cta:"Learn more" },
+
+ "VB-011":{ title:"Mulch it or haul it", cam:"ground", look:"soft directional daylight, shallow depth of field", kind:"detail",
+  mj:"a close view of a deep fresh bed of shredded wood mulch on cleared Texas ground, pale cut edges and torn fibres catching the light, a single deep boot print pressed into it, a few green leaves still mixed through the shredded material, soft directional daylight, shallow depth of field",
+  caps:{social:"Every cleared acre gives you a pile of material, and you've got two options.\n\nMulch it on site and it goes back into the ground — no truck, no dump fee, and it holds soil while the ground recovers. It also leaves you a thick layer you'll be working through for a season.\n\nHaul it off and you get clean bare ground immediately. You pay by the load to get it.\n\nBuilding right away usually means haul. Sitting on the land a while usually means mulch.\n\n#landclearing #forestrymulching #texasland #acreage #montgomerycountytx",
+   GBP:"Cleared material can be mulched on site or hauled off. Building right away usually means haul; sitting on the land a while usually means mulch."},
+  cta:"Learn more" },
+
+ "VB-012":{ title:"The out-of-order mistake that costs most", cam:"ground", look:"harsh midday sun with hard shadows",
+  mj:"a long saw cut trench patch running across a finished concrete commercial parking lot in Texas, the new patch a slightly different shade than the surrounding slab, saw kerf lines visible along both edges, a manhole lid set into the pavement nearby, painted parking stripes interrupted by the patch, harsh midday sun with hard shadows",
+  caps:{social:"This is what paving before the utilities are in looks like six months later.\n\nSomebody sequenced it wrong, the pavement went down, and then a line had to go under it. Now there's a saw cut, a patch, a seam that'll open up first, and a repair everyone paid for twice.\n\nWet utilities before paving. It's the least glamorous rule on a civil job and the most expensive one to get backwards.",
+   GBP:"Paving before utilities are in means cutting the pavement back open later. Wet utilities first — the least glamorous rule on a civil job and the costliest to reverse."},
+  cta:"Learn more → /civil-utilities.html" },
+
+ "VB-013":{ title:"Your neighbour's water is your problem", cam:"ground", look:"flat grey light under a heavy pre rain sky",
+  mj:"a shallow grassed drainage swale running between two ordinary suburban Texas back yards, a faint darker stain along the low line showing how high water gets, a wooden privacy fence running parallel with a gap left at the bottom for flow, patchy St Augustine grass and a bare muddy track down the centre, flat grey light under a heavy pre rain sky",
+  caps:{social:"Water doesn't stop at a property line, and neither does the argument.\n\nOne pad built up higher than it should be, and the runoff that used to spread out now goes somewhere specific — usually a neighbour's yard. In Texas that's a real legal exposure, not just a bad relationship.\n\nAnyone grading your lot should be able to tell you where the water leaves and where it's going after that. If they can't, they haven't finished thinking about it.\n\n#drainage #sitework #grading #texasclay #houstoncontractor",
+   GBP:"Water doesn't stop at a property line. Anyone grading your lot should be able to say where runoff leaves and where it goes next."},
+  cta:"Learn more → /site-work-grading.html" },
+
+ "VB-014":{ title:"Why walking the lot changes the number", cam:"ground", look:"soft overcast daylight", kind:"detail",
+  mj:"a pair of scuffed muddy work boots planted in wet red brown Texas clay beside a shovel pushed into the ground, thick clay clinging to the blade and to the boot soles, cropped at the knee so no person is visible above, churned ground and standing water in the background falling out of focus, soft overcast daylight",
+  caps:{social:"Two contractors, same lot, very different numbers. Usually one of them dug a hole.\n\nWhat's under the grass decides most of a dirt budget. Sandy loam moves easy. Fat clay holds water, swells, and has to be worked at the right moisture or it won't compact at all. You cannot tell which you have by looking at the surface.\n\nA quote given from a satellite photo is a guess. It's usually a low one, and it usually doesn't stay low.",
+   GBP:"Two dirt bids on one lot differ mostly because one contractor dug a hole. What's under the grass decides the budget — a quote from a satellite image is a guess."},
+  cta:"Learn more" },
+
+ "VB-015":{ title:"What the adjuster is looking for", cam:"ground", look:"flat even daylight", kind:"detail",
+  mj:"a close overhead view of weathered charcoal asphalt shingles with white chalk circles drawn around several hail impact marks, a chalk test square outlined on the slope, dark bruised spots where granules have been knocked away inside the circles, a tape measure laid across the square, flat even daylight",
+  caps:{social:"When an adjuster gets on your roof, they're not eyeballing it. They're marking a test square.\n\nIt's usually a ten by ten area per slope. They count bruised impacts inside it, and the count decides whether the slope gets repaired or replaced. Marginal counts get argued.\n\nWhich is why what you do before they arrive matters — photos with dates, and someone who's seen a few of these standing on the roof with them.\n\n#roofing #haildamage #texasroof #stormdamage #montgomerycountytx",
+   GBP:"Hail adjusters mark a test square per roof slope and count impacts inside it. That count decides repair versus replacement — dated photos help before they arrive."},
+  cta:"Learn more" },
+
+ "VB-016":{ title:"The three things demo always finds", cam:"ground", look:"ordinary overhead fixture light slightly yellow",
+  mj:"an opened interior wall cavity in an ordinary older Texas home, studs exposed with a run of old cloth wrapped wiring beside newer romex, a galvanised pipe passing unexpectedly through the middle of the bay, a patched section of different coloured drywall at the edge of the opening, plaster dust on the floor below, ordinary overhead fixture light slightly yellow",
+  caps:{social:"On a house over thirty years old, demo finds three things almost every time.\n\nWiring that was legal once. A pipe routed somewhere nobody would route it today. And evidence of a previous repair that was done fast rather than right.\n\nNone of these are disasters. All of them cost something to put right, and none of them can be seen through a wall during a walkthrough.\n\nThe question worth asking isn't whether your contractor will find something. It's what they do the day they do.\n\n#renovation #wholehomerenovation #homerenovation #houstoncontractor #montgomerycountytx"} },
+
+ "VB-017":{ look:"warm afternoon light from one side", title:"What a good change order looks like", raw:true, kind:"paper",
+  mj:"a close angled view of a printed change order form clipped to a scuffed metal clipboard on a dusty plank surface, shot from above at about forty five degrees so the lower half of the page runs out of the frame, small crisp printed field labels and ruled lines across the visible portion, several fields filled in with blue ballpoint handwriting including a dollar figure and a date, initials in the top right corner, a ballpoint pen lying across the page, sawdust and wood shavings scattered around the clipboard edge, shallow depth of field with the far edge of the page falling softly out of focus, warm afternoon light from one side --ar 4:5 --v 8.2",
+  caps:{social:"A change order should be boring. Here's what boring looks like:\n\nOne page. What changed and why. What it costs. What it does to the schedule. Two signatures, both before the work happens.\n\nThat's it. If yours arrives as a line on an invoice after the fact, that's not a change order — that's a bill you didn't agree to.",
+   GBP:"A change order should be one page: what changed, what it costs, what it does to the schedule, signed by both sides before the work happens."},
+  cta:"Learn more → /#contact" },
+
+ "VB-018":{ title:"Allowances are where bids hide", cam:"ground", look:"flat even indoor light from directly above", kind:"detail",
+  mj:"a printed construction estimate page on a scratched wooden table with one line item struck through in yellow highlighter partway down, small crisp printed rows with dollar figures in a right hand column, a handwritten question mark in blue ballpoint in the margin beside the highlighted line, the page cropped by the frame edge, a ballpoint pen resting across the page, a coffee ring stain near one corner, shallow depth of field, flat even indoor light from directly above",
+  caps:{social:"Two bids, same scope, one is noticeably cheaper. Check the allowances before you celebrate.\n\nAn allowance is a placeholder — a number the contractor plugged in for something you haven't picked yet. Tile, fixtures, appliances, lighting. Set them low and the bid comes in low, and every one of them becomes a change order the day you choose something real.\n\nAsk what each allowance assumes. If the answer is vague, the number is decorative.\n\n#contractor #renovation #homeowner #houstoncontractor #montgomerycountytx",
+   GBP:"A cheaper bid often has lower allowances — placeholder numbers for things you haven't picked yet. Ask what each one assumes before comparing totals."},
+  cta:"Learn more" },
+
+ "VB-019":{ title:"Aging in place without it looking like it", cam:"ground", look:"bright even daylight with the curtains open",
+  mj:"a curbless walk in shower in an ordinary suburban Texas bathroom, the tiled floor running level straight into the shower with no lip, a wide linear drain along the back wall, a teak fold down bench, a matte black grab bar mounted horizontally that reads as a towel rail, frameless glass panel, a folded towel and a bar of soap in the niche, bright even daylight with the curtains open",
+  caps:{social:"Most people asking about a curbless shower aren't thinking about accessibility. They're thinking it looks better. Both things are true at once.\n\nNo lip to step over, a bench, a grab bar that reads as a towel rail, and a wider door opening. Done during a remodel you were doing anyway, it's a detail. Done later as a retrofit, it's a project.\n\nPictured is the kind of bath we build. Our own finished ones go up here as they wrap.\n\n#thewoodlandstx #bathroomremodel #tubtoshower #montgomerycountytx #houstonremodel",
+   GBP:"Curbless showers, a bench, and a grab bar that reads as a towel rail — accessibility details that look like design choices when they're built in during a remodel."},
+  cta:"Learn more → /bathroom-remodel.html" },
+
+ "VB-020":{ title:"The setback conversation", cam:"ground", look:"low late afternoon sun raking across the yard",
+  mj:"an ordinary suburban Texas back yard with mason line strung between wooden stakes marking out a rectangular addition footprint on the grass, the line casting a long thin shadow, the back wall of a brick single storey house on one side and a wooden privacy fence a short distance beyond the marked line, patchy St Augustine grass, low late afternoon sun raking across the yard",
+  caps:{social:"Before you design an addition, somebody should string a line in your back yard.\n\nSetbacks, easements, and the septic field decide how far out you can go, and they're usually tighter than people expect. A utility easement along the back fence can quietly remove ten feet you were counting on.\n\nIt's a half hour with a plat and some string. Much cheaper than finding out after the drawings.",
+   GBP:"Setbacks, easements, and the septic field decide how far an addition can go — usually tighter than expected. Half an hour with a plat and string settles it."},
+  cta:"Learn more → /home-additions.html" },
+
+ "VB-021":{ title:"Why local matters on the bad day", cam:"ground", look:"hazy humid morning light with a plain washed out sky",
+  mj:"an empty two lane rural Texas farm road at early morning, a plain wire fence and scrubby treeline running alongside, a mailbox on a leaning wooden post, flat pasture stretching away behind, faint mist over the low ground, hazy humid morning light with a plain washed out sky",
+  caps:{social:"Most days it doesn't matter where your contractor is based. Then there's the other kind of day.\n\nA line gets hit. A slab pour is going sideways. Something showed up on a delivery that isn't what was ordered. On those days the difference between someone twenty minutes away and someone in Houston traffic is the whole difference.\n\nWe're in Magnolia. Montgomery County and the north-west Houston suburbs are a short drive, not a scheduling problem.\n\n#magnoliatx #montgomerycountytx #thewoodlands #conroetx #houstoncontractor",
+   GBP:"Most days it doesn't matter where your contractor is based. On the bad day it's the whole difference. Veritas Builders is based in Magnolia, TX."},
+  cta:"Learn more" },
+
+ "VB-022":{ title:"What to do before you clear", cam:"ground", look:"low late afternoon sun",
+  mj:"a survey corner marker in tall dry Texas grass at the edge of a wooded acreage lot, a wooden lath with faded pink flagging tape standing beside a small iron rod driven into the ground, dense yaupon and cedar brush closing in behind, seed heads catching the low light, long shadows across the grass, low late afternoon sun",
+  caps:{social:"Two things to do before a machine touches your acreage.\n\nGet the corners found. People clear to a fence line all the time, and fences are frequently not on the property line. Clearing your neighbour's brush is an expensive way to introduce yourself.\n\nAnd call 811. Buried gas and fibre run through rural property more than you'd think, and a mulcher finds them very efficiently.\n\nBoth are free. Both take a few days, so start them before you book the work.\n\n#tomballtx #cypresstx #landclearing #texasland #acreage",
+   GBP:"Before clearing acreage: get your corners found (fences are often not on the line) and call 811. Both are free and both take a few days — start early."},
+  cta:"Call now" },
+
+ "VB-023":{ title:"Load-bearing, or not", cam:"ground", look:"ordinary overhead fixture light slightly yellow",
+  mj:"an interior wall opening in an ordinary suburban Texas home with the ceiling opened above it, exposed ceiling joists visible through the gap, a temporary adjustable steel support post standing under a horizontal timber needle beam taking the load, drywall dust sheeting on the floor, a stud finder and a pencil on a step ladder tray, ordinary overhead fixture light slightly yellow",
+  caps:{social:"There's no reliable way to tell from the kitchen side whether that wall is holding anything up.\n\nWhat actually settles it: which direction the joists above run, whether there's a beam or a bearing point in the attic over it, and what's under the slab beneath it. That's a look in the attic and sometimes a look at the original plans.\n\nIf it is load-bearing, it's still very doable — it becomes a beam, a header, and an engineer's stamp. It just stops being a weekend idea.\n\n#springtx #kleintx #kitchenremodel #openconcept #houstonremodel"} },
+
+ "VB-024":{ title:"What a GC wants from a dirt sub", cam:"ground", look:"flat grey light under a heavy pre rain sky",
+  mj:"a rolled set of civil plans and a scuffed white hard hat sitting on the worn cloth passenger seat of a work truck, a travel mug in the cup holder, a clipboard wedged against the seat back, the window showing a blurred bare graded lot outside, flat grey light under a heavy pre rain sky",
+  caps:{social:"If you're a GC or a developer, you already know the dirt sub sets the tone for the whole job.\n\nThree things make the difference: whether they hit grade the first time, whether they answer the phone on a rain week, and whether they tell you about a problem while it's still small.\n\nNone of that is exotic. It's just uncommon enough to be worth saying out loud.\n\nCommercial site development across Katy, west Houston, and Montgomery County.",
+   GBP:"Hits grade the first time, answers the phone on a rain week, flags problems while they're small. Commercial site development across the Houston metro."},
+  cta:"Learn more" },
+
+ "VB-025":{ title:"The bid we didn't win", cam:"ground", look:"raking afternoon light picking up the texture of the wood, shallow depth of field", kind:"detail",
+  mj:"a carpenter's torpedo level lying on a stack of fresh cut framing lumber, the bubble sitting slightly off centre against the line, sawdust scattered across the grain, a carpenter pencil beside it, raking afternoon light picking up the texture of the wood, shallow depth of field",
+  caps:{social:"We lost a job last month over about a week of schedule.\n\nWe said eleven weeks. Somebody else said seven. The homeowner picked seven, which is a completely reasonable thing to do with the information they had.\n\nWe couldn't get to seven honestly, so we didn't say it. That's the entire story, and it's the part of the name that costs something.\n\n#veritasbuilders #generalcontractor #magnoliatx #houstoncontractor #texasbuilder"} },
+
+ "VB-026":{ title:"Who actually shows up", cam:"ground", look:"hazy humid morning light with a plain washed out sky",
+  mj:"two travel mugs sitting on the open tailgate of a work truck at first light, a rolled set of plans and a pair of worn leather work gloves beside them, gravel lot underfoot and a plain Texas treeline behind, dew still on the paint, hazy humid morning light with a plain washed out sky",
+  caps:{social:"Ask a contractor who'll actually be on your site every day. The answer tells you a lot.\n\nOn a lot of jobs the person who sold you the work isn't the person running it, and the crew rotates depending on what else is going on that week. That's not necessarily bad — it's just worth knowing before, rather than wondering in week three.\n\nWe're small. The people who walk your job are the people who bid it. That's a real advantage right now and we're going to use it while it's true.",
+   GBP:"Ask who'll actually be on your site daily. We're small enough that the people who bid your job are the ones who run it."},
+  cta:"Call now" },
+
+ "VB-027":{ look:"warm late afternoon light falling across the plans from one side, shallow depth of field", title:"The text you should be getting", raw:true, kind:"detail",
+  mj:"a phone lying face down on a rolled set of construction plans on a dusty plywood work surface, a carpenter pencil and a folded tape measure beside it, sawdust and a few wood shavings scattered around, warm late afternoon light falling across the plans from one side, shallow depth of field --ar 4:5 --v 8.2",
+  caps:{social:"Here's the standard: you should never have to ask what's happening on your own project.\n\nWhat's done, what's next, what's changed, and anything that's going to need a decision from you — before it's urgent. Weekly at minimum, same day if something moved.\n\nIt's not complicated and it's not expensive. It's just a habit, and it's the single thing people tell us went wrong last time.\n\n#contractor #generalcontractor #houstoncontractor #montgomerycountytx #magnoliatx",
+   GBP:"You should never have to ask what's happening on your own project. What's done, what's next, what changed, and what needs a decision — before it's urgent."},
+  cta:"Call now" },
+
+ "VB-028":{ title:"Bring these three things", cam:"ground", look:"flat overcast daylight from directly above", kind:"detail",
+  mj:"a property survey plat unrolled on the tailgate of a work truck, fine printed boundary lines with small bearing and distance callouts along each side and a north arrow near one corner, a tape measure and a set of keys holding the sheet down, the near corner sharp and the far edge softening out of focus, dust and dry grass seed on the tailgate, shallow depth of field, flat overcast daylight from directly above",
+  caps:{social:"If we're coming out to look at a project, three things make the visit worth more:\n\nYour survey or plat, if you have one. It settles setbacks and easements in about a minute.\n\nAny photos of the problem at its worst — the yard actually holding water, not the yard on a dry day.\n\nAnd a rough idea of what you'd rather not spend. Not to price to it, but because it changes what we'd even suggest.\n\nNo charge for the walk. veritasbuilderstx.com",
+   GBP:"Bring your plat, photos of the problem at its worst, and a rough budget range. No charge for the site walk. Veritas Builders, Montgomery County."},
+  cta:"Call now" },
+
+ "VB-029":{ title:"The calendar nobody mentions", cam:"ground", look:"bright but diffuse light under thin high cloud",
+  mj:"a bare compacted dirt pad on a Texas lot on a clear dry day, the clay surface cracked into a fine polygonal pattern from the heat, faint older tyre ruts baked hard into it, orange silt fence along one edge, a scrubby treeline and a plain pale sky behind, bright but diffuse light under thin high cloud",
+  caps:{social:"People plan around weather. Almost nobody plans around the permit.\n\nDepending on the jurisdiction and the scope, review can take longer than the dirt work itself — and it doesn't start until the drawings are done, which doesn't start until you've decided what you're building.\n\nSo the real lead time on a fall project isn't measured from when the machines show up. It's measured from the first conversation. Which is generally now.\n\n#sitework #dirtwork #grading #texasweather #houstoncontractor",
+   GBP:"People plan around weather and forget the permit. Review can take longer than the dirt work, and the clock starts at the first conversation — not the first machine."},
+  cta:"Call now" },
+
+ "VB-030":{ title:"After the storm, before the knock", cam:"ground", look:"low late afternoon sun casting long shadows",
+  mj:"a pile of torn off asphalt shingles and roofing debris heaped at the kerb in front of an ordinary suburban Texas house, a few loose shingles scattered on the lawn, an extension ladder leaning against the neighbouring house down the street, an ordinary quiet residential street with mature trees, low late afternoon sun casting long shadows",
+  caps:{social:"After a hail storm, the trucks arrive before the adjusters do.\n\nSome of them are fine. Some are out of state, working on a magnetic door sign, and gone before the first hard rain tests the work. The warranty is only worth whoever's still around to honour it.\n\nBefore you sign anything on your porch: check they're local, check they'll be here next year, and don't sign a contingency agreement you haven't read.\n\n#roofing #haildamage #stormdamage #hurricaneseason #montgomerycountytx",
+   GBP:"After a hail storm the trucks arrive before the adjusters. Check a roofer is local and will still be here next year before signing anything on your porch."},
+  cta:"Call now" }
+};
+
+/* Idea 0 = the post as originally written; idea 1 = the alternate angle above.
+   ideaOf() returns a post-shaped object so the rest of the board is unchanged. */
+function ideaCount(p){ return ALTS[p.id] ? 2 : 1; }
+function ideaOf(p, i){
+  if (i === 0 || !ALTS[p.id]) return p;
+  const a = ALTS[p.id];
+  return {
+    id: p.id, pillar: p.pillar, plats: p.plats, timing: p.timing, blog: p.blog,
+    title: a.title,
+    cta: a.cta || p.cta,
+    caps: a.caps,
+    _kind: a.kind || null,
+    asset: { type: p.asset.type, cam: a.cam, raw: !!a.raw, mj: a.mj,
+             extraNo: a.extraNo, note: a.note, _look: a.look }
+  };
+}
+
+/* ---------- prompt variations ----------
+   Each post declares the exact camera/light clause in its prompt that is safe to
+   swap. Take 1 is the prompt as written; later takes swap that clause and add a
+   mundane detail, so a retry explores new ground instead of rerolling the same
+   description. Composition clauses that carry intent (clear space for Canva
+   text, "so no face is visible") are deliberately NOT in the swappable range. */
+
+const LOOK = {
+ "VB-001":"plain hazy sky", "VB-002":"flat overcast light",
+ "VB-003":"eye level from the dining side, flat daylight from a left window slightly blown out",
+ "VB-004":"photographed flat on a wooden table in soft raking window light, very slight perspective, fine paper grain",
+ "VB-005":"photographed flat in soft window light, fine paper grain",
+ "VB-006":"flat late afternoon light",
+ "VB-007":"shallow depth of field, flat overcast light, shot low near the ground",
+ "VB-008":"plain hazy sky",
+ "VB-009":"flat overcast light, shot at a low angle looking down the fence line",
+ "VB-010":"flat daylight, low wide angle", "VB-011":"flat late afternoon light",
+ "VB-012":"flat daylight", "VB-013":"overcast humid light",
+ "VB-014":"flat overcast bright daylight",
+ "VB-015":"flat overcast light, shot from a ladder at close range",
+ "VB-016":"mixed work light and daylight, no drama",
+ "VB-017":"photographed flat on a table in soft window light, fine paper grain",
+ "VB-018":"flat ordinary indoor light from above",
+ "VB-019":"flat ordinary bathroom lighting",
+ "VB-020":"flat overcast daylight through the windows",
+ "VB-021":"flat overhead view",
+ "VB-022":"plain overcast sky, flat light, shot from ground level looking across the lot",
+ "VB-023":"eye level from the dining side, flat daylight from a left window slightly blown out",
+ "VB-024":"flat daylight, low angle",
+ "VB-025":"close macro, shallow depth of field, flat window light",
+ "VB-026":"flat early morning overcast light behind, shot from directly behind the truck",
+ "VB-027":"natural window light", "VB-028":"flat overcast light",
+ "VB-029":"flat diffuse storm light",
+ "VB-030":"flat midday light, shot at a slight angle from the sidewalk"
+};
+
+const KIND = {
+ site:["VB-001","VB-002","VB-006","VB-007","VB-008","VB-009","VB-010","VB-011","VB-012","VB-013","VB-014","VB-022","VB-024","VB-026","VB-028","VB-029","VB-030"],
+ interior:["VB-003","VB-016","VB-019","VB-020","VB-023"],
+ detail:["VB-015","VB-018","VB-025"],
+ paper:["VB-004","VB-005","VB-017","VB-021","VB-027"]
+};
+const KIND_OF = {};
+Object.keys(KIND).forEach(k => KIND[k].forEach(id => KIND_OF[id] = k));
+
+const LOOKS = {
+ site:[
+  "flat overcast light",
+  "harsh midday sun with hard shadows",
+  "low late afternoon sun raking across the ground, long shadows",
+  "flat grey light under a heavy pre-rain sky",
+  "hazy humid morning light, plain washed out sky",
+  "bright but diffuse light under thin high cloud"],
+ interior:[
+  "flat daylight from a window, slightly blown out",
+  "overcast light, no direct sun, a little dim",
+  "warm late afternoon light falling across the floor",
+  "ordinary overhead fixture light, slightly yellow",
+  "bright even daylight with the curtains open"],
+ detail:[
+  "flat overcast light, shot close",
+  "soft window light from one side, shallow depth of field",
+  "raking light picking up the surface texture",
+  "flat even indoor light, shot from directly above",
+  "bright direct sun throwing a hard edged shadow across the surface"],
+ paper:[
+  "photographed flat in soft window light, fine paper grain",
+  "photographed at a slight angle with a soft shadow across one corner",
+  "photographed on a table with one corner curling up, raking light",
+  "scanned flat and evenly lit, no shadow",
+  "photographed under a desk lamp, a warm pool of light with the edges falling into shadow"]
+};
+
+const GRIT = {
+ site:["", "a Gatorade bottle left in the dirt", "a coiled orange extension cord",
+       "tyre tracks running through a puddle", "a porta-john at the far lot edge",
+       "a survey lath knocked flat"],
+ interior:["", "a light switch and outlet on the wall", "a laundry basket just in frame",
+           "scuff marks along the baseboard", "a phone charger left on the counter"],
+ detail:["", "fine dust across the surface", "a fingerprint smudge", "a coffee ring at the edge"],
+ paper:["", "a small pencil annotation in the margin", "a torn corner",
+        "a rusted staple at the top edge"]
+};
+
+function variantAt(p, take){
+  const base = p.asset.mj;
+  const pi = base.search(/\s--\w/);
+  let body   = pi === -1 ? base : base.slice(0, pi);
+  let params = pi === -1 ? ""   : base.slice(pi);
+  if (take === 0) return { text: base, label: "As written" };
+
+  const kind = p._kind || KIND_OF[p.id] || "site";
+  const grits = GRIT[kind];
+  const mine = p.asset._look || LOOK[p.id];
+  // drop any pool entry identical to what the prompt already says, so take 2 is
+  // always a real change rather than a no-op
+  const looks = LOOKS[kind].filter(l => l !== mine);
+  const n = take - 1;
+  const look = looks[n % looks.length];
+  const grit = grits[Math.floor(n / looks.length) % grits.length];
+
+  const orig = mine;
+  if (orig && body.indexOf(orig) !== -1) body = body.replace(orig, look);
+  else body += ", " + look;
+  if (grit) body += ", " + grit;
+
+  // once every light has been tried, widen Midjourney's own spread too
+  const chaos = take > looks.length ? " --c 20" : "";
+  const bits = [look];
+  if (grit) bits.push(grit);
+  if (chaos) bits.push("--c 20");
+  return { text: body + params + chaos, label: bits.join(" · ") };
+}
+
+function esc(s){ return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function hiliteFlags(s){
+  return esc(s).replace(/(--[a-z]+(?:\s+[^\s-][^-]*?)?)(?=\s--|$)/g, '<span class="flag">$1</span>');
+}
+
+function buildFilters(){
+  const pf = document.getElementById("pillarF");
+  PILLARS.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = p; b.setAttribute("aria-pressed","false");
+    b.onclick = () => { fPillar = (fPillar === p ? null : p); syncChips(); render(); };
+    b.dataset.pillar = p;
+    pf.appendChild(b);
+  });
+  const tf = document.getElementById("platF");
+  PLATS.forEach(p => {
+    const b = document.createElement("button");
+    b.className = "chip"; b.textContent = p; b.setAttribute("aria-pressed","false");
+    b.onclick = () => { fPlat = (fPlat === p ? null : p); syncChips(); render(); };
+    b.dataset.plat = p;
+    tf.appendChild(b);
+  });
+  document.getElementById("search").addEventListener("input", e => {
+    fText = e.target.value.toLowerCase(); render();
+  });
+}
+
+function syncChips(){
+  document.querySelectorAll("[data-pillar]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.pillar === fPillar)));
+  document.querySelectorAll("[data-plat]").forEach(b =>
+    b.setAttribute("aria-pressed", String(b.dataset.plat === fPlat)));
+}
+
+function copyBtn(text, label){
+  const b = document.createElement("button");
+  b.className = "copy"; b.type = "button"; b.textContent = label || "Copy";
+  b.onclick = async () => {
+    const payload = (typeof text === "function") ? text() : text;
+    try {
+      await navigator.clipboard.writeText(payload);
+    } catch (err) {
+      const ta = document.createElement("textarea");
+      ta.value = payload; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+    b.textContent = "Copied"; b.classList.add("ok");
+    setTimeout(() => { b.textContent = label || "Copy"; b.classList.remove("ok"); }, 1300);
+  };
+  return b;
+}
+
+function labelRow(text, copyText, copyLabel){
+  const d = document.createElement("div");
+  d.className = "blabel";
+  const s = document.createElement("span"); s.textContent = text;
+  const r = document.createElement("span"); r.className = "rule";
+  d.append(s, r);
+  if (copyText) d.appendChild(copyBtn(copyText, copyLabel));
+  return d;
+}
+
+function render(){
+  const list = document.getElementById("list");
+  list.textContent = "";
+
+  const shown = POSTS.filter(p => {
+    if (fPillar && p.pillar !== fPillar) return false;
+    if (fPlat && !p.plats.includes(fPlat)) return false;
+    if (fText) {
+      const hay = (p.id + " " + p.title + " " + Object.values(p.caps).join(" ")).toLowerCase();
+      if (!hay.includes(fText)) return false;
+    }
+    return true;
+  });
+
+  if (!shown.length) {
+    const e = document.createElement("div");
+    e.className = "empty"; e.textContent = "No posts match those filters.";
+    list.appendChild(e);
+    return;
+  }
+
+  shown.forEach(p => {
+    const card = document.createElement("article");
+    card.className = "post" + (done[p.id] ? " done" : "");
+
+    // header
+    let idea = 0;
+    const nIdeas = ideaCount(p);
+    let P = ideaOf(p, idea);
+
+    const head = document.createElement("div");
+    head.className = "phead";
+    const id = document.createElement("span"); id.className = "pid"; id.textContent = p.id;
+    const ttl = document.createElement("span"); ttl.className = "ptitle"; ttl.textContent = P.title;
+    const pil = document.createElement("span"); pil.className = "tag"; pil.textContent = p.pillar;
+    head.append(id, ttl, pil);
+    p.plats.forEach(pl => {
+      const t = document.createElement("span"); t.className = "tag"; t.textContent = pl;
+      head.appendChild(t);
+    });
+    const at = document.createElement("span");
+    at.className = "tag " + p.asset.type;
+    at.textContent = ASSET_LABEL[p.asset.type];
+    head.appendChild(at);
+
+    const ideaBtn = document.createElement("button");
+    ideaBtn.type = "button"; ideaBtn.className = "idea";
+    ideaBtn.hidden = nIdeas < 2;
+    ideaBtn.title = "Switch to a different idea for this post";
+
+    const flag = document.createElement("span");
+    flag.className = "doneflag";
+    flag.textContent = done[p.id] ? "Posted " + fmtDate(done[p.id].date) : "";
+
+    const peekBtn = document.createElement("button");
+    peekBtn.type = "button"; peekBtn.className = "peek";
+    peekBtn.textContent = "Show";
+    peekBtn.hidden = !done[p.id];
+    peekBtn.setAttribute("aria-expanded", "false");
+    peekBtn.onclick = () => {
+      const open = card.classList.toggle("peek");
+      peekBtn.textContent = open ? "Hide" : "Show";
+      peekBtn.setAttribute("aria-expanded", String(open));
+    };
+
+    const lab = document.createElement("label");
+    lab.className = "posted-box";
+    const cb = document.createElement("input");
+    cb.type = "checkbox"; cb.checked = !!done[p.id];
+    cb.onchange = () => {
+      if (cb.checked) {
+        done[p.id] = { date: new Date().toISOString() };
+        flag.textContent = "Posted " + fmtDate(done[p.id].date);
+      } else {
+        delete done[p.id];
+        flag.textContent = "";
+        card.classList.remove("peek");
+        peekBtn.textContent = "Show";
+        peekBtn.setAttribute("aria-expanded", "false");
+      }
+      localStorage.setItem("vb_done", JSON.stringify(done));
+      card.classList.toggle("done", cb.checked);
+      peekBtn.hidden = !cb.checked;
+      updateCount();
+    };
+    lab.append(cb, document.createTextNode("Posted"));
+    head.append(ideaBtn, flag, peekBtn, lab);
+    card.appendChild(head);
+
+    // body — rebuilt whenever the idea changes
+    const body = document.createElement("div");
+    body.className = "pbody";
+    const buildBody = () => {
+    body.textContent = "";
+
+    // asset block
+    const ab = document.createElement("div");
+    ab.className = "block";
+    let suffix = P.asset.cam === "aerial" ? SUFFIX_AERIAL : SUFFIX_GROUND;
+    if (P.asset.extraNo) suffix += ", " + P.asset.extraNo;
+
+    let take = 0;
+    const current = () => {
+      const v = variantAt(P, take);
+      return { text: P.asset.raw ? v.text : v.text + " " + suffix, label: v.label };
+    };
+
+    const camLabel = P.asset.raw ? "Midjourney prompt"
+      : P.asset.cam === "aerial" ? "Midjourney prompt · aerial"
+      : "Midjourney prompt";
+    ab.appendChild(labelRow(camLabel, () => current().text, "Copy prompt"));
+
+    const pr = document.createElement("div");
+    pr.className = "prompt";
+    ab.appendChild(pr);
+
+    const bar = document.createElement("div");
+    bar.className = "takebar";
+    const prev = document.createElement("button");
+    prev.type = "button"; prev.className = "take"; prev.textContent = "←";
+    prev.setAttribute("aria-label", "Previous take");
+    const next = document.createElement("button");
+    next.type = "button"; next.className = "take"; next.textContent = "Try another →";
+    const stamp = document.createElement("span");
+    stamp.className = "takestamp";
+    bar.append(prev, next, stamp);
+    ab.appendChild(bar);
+
+    const draw = () => {
+      const v = current();
+      pr.innerHTML = hiliteFlags(v.text);
+      stamp.textContent = take === 0 ? "As written" : "Take " + (take + 1) + " · " + v.label;
+      prev.disabled = take === 0;
+      prev.style.opacity = take === 0 ? "0.35" : "1";
+    };
+    next.onclick = () => { take++; draw(); };
+    prev.onclick = () => { if (take > 0) { take--; draw(); } };
+    draw();
+    if (P.asset.note) {
+      const n = document.createElement("p"); n.className = "note"; n.textContent = P.asset.note;
+      ab.appendChild(n);
+    }
+    if (P.asset.warn) {
+      const w = document.createElement("p"); w.className = "warn";
+      w.appendChild(document.createTextNode(P.asset.warn));
+      ab.appendChild(w);
+    }
+    if (p.disclose) {
+      const w = document.createElement("p"); w.className = "warn";
+      w.appendChild(document.createTextNode("Burn a corner label into the image before posting: EXAMPLE SCOPE — NOT A COMPLETED VERITAS PROJECT. The caption disclosure is already written in."));
+      ab.appendChild(w);
+    }
+    body.appendChild(ab);
+
+    // timing
+    if (P.timing) {
+      const t = document.createElement("div"); t.className = "block";
+      t.appendChild(labelRow("Timing"));
+      const n = document.createElement("p"); n.className = "note"; n.style.marginTop = "0";
+      n.textContent = P.timing;
+      t.appendChild(n);
+      body.appendChild(t);
+    }
+
+    // shared Facebook + Instagram caption
+    if (P.caps.social) {
+      const runsIG = P.plats.includes("IG");
+      const where = runsIG ? "Facebook + Instagram" : "Facebook";
+      const tags = (P.caps.social.match(/(^|\s)#[a-z0-9_]+/gi) || []).length;
+
+      const cb2 = document.createElement("div");
+      cb2.className = "block";
+      cb2.appendChild(labelRow(where + " · one caption", P.caps.social, "Copy"));
+      const c = document.createElement("div");
+      c.className = "cap" + (p.disclose ? " disclosed" : "");
+      c.textContent = P.caps.social;
+      cb2.appendChild(c);
+      if (runsIG) {
+        const t = document.createElement("p");
+        t.className = tags > 5 ? "warn" : "note";
+        t.textContent = tags + " of 5 hashtags — Instagram caps posts and Reels at five.";
+        cb2.appendChild(t);
+      }
+      body.appendChild(cb2);
+    }
+
+    // Google Business Profile caption
+    if (P.caps.GBP) {
+      const cb3 = document.createElement("div");
+      cb3.className = "block";
+      let lbl = "Google Business Profile";
+      if (P.cta) lbl += " · button: " + P.cta;
+      cb3.appendChild(labelRow(lbl, P.caps.GBP, "Copy"));
+      const c = document.createElement("div");
+      c.className = "cap" + (p.disclose ? " disclosed" : "");
+      c.textContent = P.caps.GBP;
+      cb3.appendChild(c);
+      body.appendChild(cb3);
+    }
+
+    // blog link
+    if (P.blog) {
+      const bl = document.createElement("p");
+      bl.className = "note";
+      bl.textContent = "Pairs with " + P.blog;
+      body.appendChild(bl);
+    }
+
+    };
+
+    buildBody();
+    ideaBtn.textContent = nIdeas > 1 ? "Idea " + String.fromCharCode(65 + idea) : "";
+    ideaBtn.onclick = () => {
+      idea = (idea + 1) % nIdeas;
+      P = ideaOf(p, idea);
+      ttl.textContent = P.title;
+      ideaBtn.textContent = "Idea " + String.fromCharCode(65 + idea);
+      at.className = "tag " + P.asset.type;
+      at.textContent = ASSET_LABEL[P.asset.type];
+      buildBody();
+    };
+
+    const wrap = document.createElement("div");
+    wrap.className = "pwrap";
+    wrap.appendChild(body);
+    card.appendChild(wrap);
+    list.appendChild(card);
+  });
+}
+
+function updateCount(){
+  document.getElementById("doneCount").textContent = Object.keys(done).length;
+}
+
+buildFilters();
+render();
+updateCount();
+</script>
