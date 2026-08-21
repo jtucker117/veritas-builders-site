@@ -1359,6 +1359,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
    (.is-active). Tying it to .is-active meant hovering another link slid the
    pill away and left the active label white on white paper — invisible. */
 [data-brand="builders"] .nav-links a.is-lit { color: var(--white); }
+/* The pill slides over 0.42s but the colour was flipping instantly, so the
+   label went white a third of a second before the blue arrived under it —
+   briefly white-on-paper. Match the durations so they move together. */
+[data-brand="builders"] .nav-links a { transition: color 0.42s var(--ease); }
 
 /* The pill itself — one absolutely-positioned element that JS slides
    behind whichever link is active/hovered. */
@@ -2407,4 +2411,18 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
 [data-brand="builders"] .contact-meta a:hover,
 [data-brand="builders"] .footer-links a:hover {
   color: var(--accent-ink);
+}
+
+
+/* ---- Footer facts -------------------------------------------
+   Address and insurance status: the two things a buyer checks
+   before calling, and previously nowhere on either site. */
+.footer-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.66rem;
+  line-height: 1.9;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin: 0;
 }
