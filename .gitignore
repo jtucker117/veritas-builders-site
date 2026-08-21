@@ -2,3 +2,7 @@
 _qa_*.png
 node_modules/
 .env
+
+# Raw camera originals for the oil & lubricants job. 64 MB of unprocessed
+# JPEGs; the web-sized copies live in images/projects/oil-lubricants/.
+images/projects/oil and lubricants/
