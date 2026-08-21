@@ -122,9 +122,12 @@
   --panel:        #FFFFFF;
   --font:         var(--font-builders);
   --ink:          var(--ink-black);
+  /* The brand blue is 4.28:1 on paper — fine as a fill behind white text,
+     below AA as text itself. Fills keep --accent; blue TEXT uses this. */
+  --accent-ink:   #0057DB;
 
   --text-soft:    rgba(21, 24, 29, 0.70);
-  --text-faint:   rgba(21, 24, 29, 0.52);
+  --text-faint:   rgba(21, 24, 29, 0.62);   /* 0.52 gave 3.50:1 on paper — below AA */
   --border-soft:  rgba(21, 24, 29, 0.14);
   --border-mid:   rgba(21, 24, 29, 0.28);
 
@@ -522,7 +525,8 @@ p { text-wrap: pretty; }
   background: var(--card-accent, var(--accent));
 }
 .card:hover { transform: translateY(-6px); border-color: var(--border-mid); }
-.card h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.card h3,
+.card .card-title { font-size: var(--text-lg); margin-bottom: var(--space-3); }
 .card p { font-size: var(--text-sm); color: var(--text-soft); margin-bottom: var(--space-6); }
 .card .card-link {
   font-size: var(--text-sm);
@@ -1608,7 +1612,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  opacity: 0.9;
+  /* was 0.9, which put the label at 4.21:1 on the blue tile */
+  opacity: 1;
 }
 /* The grey panel that sits beside the tiles carrying the section headline. */
 .stat-copy {
@@ -2074,7 +2079,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 [data-brand="builders"] .card:hover { transform: translateY(-4px); background: var(--white); }
 [data-brand="builders"] .card::after { height: 2px; }
-[data-brand="builders"] .card h3 { font-size: 1rem; letter-spacing: 0.02em; }
+[data-brand="builders"] .card h3,
+[data-brand="builders"] .card .card-title { font-size: 1rem; letter-spacing: 0.02em; }
 [data-brand="builders"] .card .card-tag { letter-spacing: 0.16em; }
 [data-brand="builders"] .card .card-link {
   font-family: var(--font-mono);
@@ -2374,4 +2380,20 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
   .stat-tiles { grid-template-columns: 1fr; }
   /* .hero-plate-stamp is fully handled by the 860px block above; the
      duplicate that used to live here only re-broke its padding. */
+}
+
+/* ---- Accessible blue text on paper ---------------------------
+   Blue TEXT on the off-white background sits at 4.28:1 with the brand
+   #0066FF — under the 4.5:1 AA threshold for body copy. These are the
+   places blue is used as type rather than as a fill, so they take the
+   darker --accent-ink. Buttons, tiles and blocks are unaffected: they
+   are white-on-blue, which passes at 4.83:1. */
+[data-brand="builders"] .hero h1 .accent,
+[data-brand="builders"] .section-title .accent,
+[data-brand="builders"] .card .card-link,
+[data-brand="builders"] .project-meta .project-tag,
+[data-brand="builders"] .tagline-strip .accent,
+[data-brand="builders"] .contact-meta a:hover,
+[data-brand="builders"] .footer-links a:hover {
+  color: var(--accent-ink);
 }
