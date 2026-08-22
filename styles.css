@@ -1683,13 +1683,16 @@ html.js .reveal.in { opacity: 1; transform: none; }
   font-size: 0.92rem;
   letter-spacing: 0.04em;
   line-height: 1.2;
-  padding: 0 var(--space-6) var(--space-4);
+  /* Top padding matters once the figure holds a photograph rather than a
+     centred icon: the photo runs edge to edge, so without it the heading
+     sits directly on the crop. Horizontal inset matches the wide cell. */
+  padding: var(--space-6) var(--space-8) var(--space-4);
   margin: 0;
 }
 .matrix-caption {
   margin-top: auto;
   background: rgba(0,0,0,0.34);
-  padding: var(--space-4) var(--space-6);
+  padding: var(--space-4) var(--space-8);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   line-height: 1.6;
@@ -2480,16 +2483,20 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
   flex-direction: column;
   justify-content: center;
   flex: 1;
+  /* The gutter between the photograph and the text lives here, on the body,
+     so the heading and the caption can't drift out of alignment with each
+     other. Without it both sat flush against the photo edge. */
+  padding: var(--space-8);
 }
 .matrix-cell.is-wide .matrix-body h3 {
-  padding: var(--space-8) var(--space-6) var(--space-3) 0;
+  padding: 0 0 var(--space-3);
   font-size: 1.05rem;
 }
 .matrix-cell.is-wide .matrix-caption {
   margin-top: 0;
-  margin-bottom: auto;
+  margin-bottom: 0;
   background: none;
-  padding: 0 var(--space-8) var(--space-8) 0;
+  padding: 0;
   max-width: 60ch;
 }
 
@@ -2499,7 +2506,8 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
     flex: none;
     aspect-ratio: 16 / 10;
   }
-  .matrix-cell.is-wide h3 { padding-top: 0; }
+  /* Stacked: match the inset the other cells use down this breakpoint. */
+  .matrix-cell.is-wide .matrix-body { padding: var(--space-6); }
 }
 
 /* ---- Principles: fill the left column ------------------------
@@ -2542,14 +2550,106 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
    ============================================================ */
 [data-brand="builders"] .card-thumb img,
 [data-brand="builders"] .principle-lead img,
-[data-brand="builders"] .hero-plate-photo img {
+[data-brand="builders"] .hero-plate-photo img,
+[data-brand="builders"] .ba-shot img {
   filter: grayscale(1) contrast(1.05);
   transition: filter 0.45s var(--ease), transform 0.6s var(--ease);
 }
 [data-brand="builders"] .card:hover .card-thumb img,
 [data-brand="builders"] .principle-lead:hover img,
-[data-brand="builders"] .hero-plate-photo:hover img {
+[data-brand="builders"] .hero-plate-photo:hover img,
+[data-brand="builders"] .ba-shot:hover img {
   filter: grayscale(0) contrast(1);
 }
 /* The blog listing shares .card-thumb; its covers follow the same rule,
    which is what we want — those are cards, not article content. */
+
+/* ============================================================
+   JOB STORIES — grouped before/after work (oil & lubricant page)
+   ============================================================
+   The oil photographs come from four separate jobs. Shown as one flat
+   grid they read as a pile of parts, so each job gets its own numbered
+   block with a lede, and the shots that share a camera position are
+   paired as before/after rather than left to be spotted.
+   ============================================================ */
+.job-story { margin-top: var(--space-12); }
+.job-story:first-of-type { margin-top: var(--space-10); }
+.job-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-mid);
+}
+.job-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink, var(--accent));
+  flex: none;
+}
+.job-head h3 {
+  font-size: var(--text-lg);
+  margin: 0 0 4px;
+}
+.job-head p {
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+  margin: 0;
+  max-width: 68ch;
+}
+/* Where the job carries a location/scope note rather than a full lede. */
+.job-scope {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* ---- The pair ------------------------------------------------
+   Two frames of the SAME spot. Side by side on anything wide enough
+   to compare them; stacked below that, which keeps before above
+   after so the order still reads correctly. */
+.ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-top: var(--space-6);
+}
+.ba-shot {
+  margin: 0;
+  border: 1px solid var(--border-soft);
+  background: var(--panel);
+}
+.ba-shot img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg);
+}
+.ba-shot figcaption {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--text-soft);
+}
+.ba-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+/* Before reads as the problem, after as the result — the only place on
+   the page where colour carries meaning, so both are also spelled out
+   in the label text for anyone who can't separate them by hue. */
+.ba-label.is-before { color: #B4472E; }
+.ba-label.is-after  { color: #1F7A4C; }
+
+@media (max-width: 720px) {
+  .ba-pair { grid-template-columns: 1fr; }
+}
