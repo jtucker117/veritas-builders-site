@@ -1648,6 +1648,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
 }
 .matrix-cell {
   --c: 24px;
+  /* Anchors the stretched-link overlay below. */
+  position: relative;
   display: flex;
   flex-direction: column;
   background: var(--vb-navy);
@@ -1689,10 +1691,26 @@ html.js .reveal.in { opacity: 1; transform: none; }
   padding: var(--space-6) var(--space-8) var(--space-4);
   margin: 0;
 }
+/* The whole tile is the click target, not just the heading text. The real
+   <a> stays on the heading — that is what a screen reader announces and what
+   the status bar shows — and this stretches its hit area over the card. A
+   card with no link (Project Management, which has no page yet) gets no
+   overlay and stays unclickable, which is the honest signal. */
+.matrix-cell h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
 .matrix-caption {
   margin-top: auto;
   background: rgba(0,0,0,0.34);
-  padding: var(--space-4) var(--space-8);
+  /* Bottom matches the sides. At 16px the last line of the caption sat 18px
+     off the card edge against a 32px side inset, which reads as the text
+     sliding off the bottom of the tile. Top stays tighter because the
+     heading above already contributes its own bottom padding. */
+  padding: var(--space-4) var(--space-8) var(--space-8);
   font-family: var(--font-mono);
   font-size: 0.66rem;
   line-height: 1.6;
