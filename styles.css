@@ -2585,31 +2585,24 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
 /* ============================================================
    JOB STORIES — grouped before/after work (oil & lubricant page)
    ============================================================
-   The oil photographs come from four separate jobs. Shown as one flat
-   grid they read as a pile of parts, so each job gets its own numbered
-   block with a lede, and the shots that share a camera position are
-   paired as before/after rather than left to be spotted.
+   The oil photographs come from several separate jobs. Shown as one flat
+   grid they read as a pile of parts, so each job gets its own block with
+   a lede, and the shots that share a camera position are paired as
+   before/after rather than left to be spotted. Deliberately uncounted:
+   a tally in the heading dates the page the moment a job is added, and
+   reads as the total amount of work rather than a sample of it.
    ============================================================ */
 .job-story { margin-top: var(--space-12); }
 .job-story:first-of-type { margin-top: var(--space-10); }
 .job-head {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-4);
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--border-mid);
 }
-.job-index {
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent-ink, var(--accent));
-  flex: none;
-}
 .job-head h3 {
   font-size: var(--text-lg);
-  margin: 0 0 4px;
+  /* 4px was enough when the index sat alongside and carried the eye down;
+     without it the title and its lede ran together. */
+  margin: 0 0 var(--space-2);
 }
 .job-head p {
   font-size: var(--text-sm);
