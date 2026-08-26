@@ -1,0 +1,10 @@
+{
+  "name": "Veritas Builders Site",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "server",
+      "command": "npm start"
+    }
+  ]
+}
