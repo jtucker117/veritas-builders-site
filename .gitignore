@@ -6,3 +6,7 @@ node_modules/
 # Raw camera originals for the oil & lubricants job. 64 MB of unprocessed
 # JPEGs; the web-sized copies live in images/projects/oil-lubricants/.
 images/projects/oil and lubricants/
+
+# Raw camera originals for the air lines jobs; web copies live in
+# images/projects/air-lines/.
+images/projects/air lines/
