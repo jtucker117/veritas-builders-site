@@ -278,7 +278,7 @@ function buildHtml(entry, payload) {
   <meta name="description" content="${escapeHtml(payload.metaDescription)}" />
   <meta name="keywords" content="${escapeHtml(payload.keywords)}" />
   <link rel="canonical" href="${url}" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
 
   <meta property="og:title" content="${escapeHtml(payload.title)}" />
   <meta property="og:description" content="${escapeHtml(payload.metaDescription)}" />
