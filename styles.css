@@ -2664,3 +2664,10 @@ html.js [data-brand="builders"] .reveal-group.in > * { opacity: 1; transform: no
 @media (max-width: 720px) {
   .ba-pair { grid-template-columns: 1fr; }
 }
+
+/* Between the phone menu and a full desktop there isn't room for every nav
+   link, so the two homepage anchors give way first. */
+@media (min-width: 861px) and (max-width: 1240px) {
+  [data-brand="builders"] .nav-links .nav-minor { display: none; }
+  [data-brand="builders"] .nav-links a { padding-inline: 0.7rem; letter-spacing: 0.06em; }
+}

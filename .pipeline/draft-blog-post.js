@@ -239,8 +239,8 @@ const FOOTER_HTML = `<footer class="site-footer">
       </a>
             <nav class="footer-links" aria-label="Footer">
         <a href="/services">Services</a>
-        <a href="/#process">Process</a>
-        <a href="/#why">Why Us</a>
+        <a href="/#process" class="nav-minor">Process</a>
+        <a href="/#why" class="nav-minor">Why Us</a>
         <a href="/blog/">Blog</a>
         <a href="/#contact">Contact</a>
         <a href="tel:+13467911117">(346) 791-1117</a>
@@ -346,6 +346,8 @@ function buildHtml(entry, payload) {
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Primary">
         <a href="/services">Services</a>
+        <a href="/compressed-air-systems">Air Lines</a>
+        <a href="/oil-lubricant-systems">Oil &amp; Lube</a>
         <a href="/#process">Process</a>
         <a href="/#why">Why Us</a>
         <a href="/blog/">Blog</a>

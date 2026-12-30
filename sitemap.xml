@@ -3,14 +3,14 @@
 
   <url>
     <loc>https://www.veritasbuilderstx.com/</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
   <url>
     <loc>https://www.veritasbuilderstx.com/services</loc>
-    <lastmod>2026-06-13</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -162,14 +162,28 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.veritasbuilderstx.com/oil-lubricant-systems</loc>
+    <loc>https://www.veritasbuilderstx.com/compressed-air-systems</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://www.veritasbuilderstx.com/compressed-air-systems</loc>
+    <loc>https://www.veritasbuilderstx.com/oil-lubricant-systems</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.veritasbuilderstx.com/car-dealership-air-lube-systems</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.veritasbuilderstx.com/data-center-compressed-air</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
   </url>
 
 </urlset>
